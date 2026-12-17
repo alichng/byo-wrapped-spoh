@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BYO Wrapped &amp; Pledge</title>
+<meta name="description" content="Unwrap your year in single-use, pin a BYO pledge, log your days and level up with Husky.">
+<meta name="theme-color" content="#13211a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffcf2e'/%3E%3Cpath d='M14 4c-3 5-6 9-7 14-1 6 3 10 9 10s9-4 8-9c-1-6-6-10-10-15z' fill='%23fbe3b0' stroke='%230b1030' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script>
+// To turn on accounts, the friends leaderboard and admin for everyone, paste your Supabase details here.
+// Left blank, the site runs in demo mode: everything works, but only on each person's own device.
+window.BYO_CONFIG = {
+  supabaseUrl: "",   // Project URL, e.g. https://abcdefgh.supabase.co
+  supabaseKey: ""    // anon / publishable key (safe to put in a website)
+};
+</script>
+<style>
+/* Mamashop: cream paper + forest ink, CircoMat accents (terracotta, sand, lilac, blue). Inked outlines, hard shadows. */
+:root{color-scheme:dark;
+--bg:light-dark(#f4ecdf,#13211a);--paper:light-dark(#fffaf1,#1b2e23);--ink:light-dark(#1f3a2a,#f1eadc);--o:light-dark(#1f3a2a,#08110c);--muted:light-dark(#5a685e,#b2c1b5);--line:light-dark(#e0d3bf,#2f4737);--field:light-dark(#ffffff,#13211a);
+--forest:#1f3a2a;--terra:#e4694f;--sand:#f3c969;--lilac:#b9a7e6;--blue:#4c58a6;--sage:#7c9a84;
+--grn:#3a9a58;--yel:#e0b23a;--red:#e4694f;--cyan:#4c58a6;--pur:#b9a7e6;--org:#ff8a3d;
+--good:light-dark(#2b7a45,#86d9a0);--good-bg:light-dark(#dcefdc,#1f4a2d);--warn:light-dark(#8a5d00,#f3c969);--warn-bg:light-dark(#fcecc2,#4a3b10);--bad:light-dark(#b83a24,#ff9f8a);--bad-bg:light-dark(#f9dcd3,#4f2419);--none:light-dark(#727b74,#9aa59d);--none-bg:light-dark(#ebe4d8,#26392d);
+--disp:"Archivo",system-ui,sans-serif;--hand:"Caveat","Comic Sans MS",cursive;--ol:none;--ol3:none}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+h1,h2,h3,.t{font-family:var(--disp);font-weight:850;font-stretch:112%;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+svg{fill:currentColor}a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}.band{padding:clamp(24px,4vw,52px) max(4.5vw,16px)}
+.hide{display:none!important}.sub{color:var(--muted);margin:8px 0 0;max-width:62ch}.note{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel{background:var(--paper);border:2px solid var(--o);border-radius:16px;padding:clamp(16px,2.4vw,24px);box-shadow:4px 4px 0 var(--o)}
+.rib{display:block;margin:0 0 10px}
+.rib>span{display:inline-block;font:700 25px/1 var(--hand);transform:rotate(-3deg)}
+.btn{--c:var(--sand);--t:#2a1f00;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--o);background:var(--c);color:var(--t);font:800 15.5px var(--disp);font-stretch:108%;box-shadow:3px 3px 0 var(--o);text-decoration:none;transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--o)}
+.btn.g{--c:var(--forest);--t:#fdf7ec}.btn.b{--c:var(--blue);--t:#fff}.btn.r{--c:var(--terra);--t:#1f0c06}.btn.p{--c:var(--lilac);--t:#1d1433}.btn.w{--c:var(--paper);--t:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;border:2px solid var(--o);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:3px 3px 0 var(--o)}
+.seg button{border:0;background:none;padding:0 16px;min-height:40px;font:800 14px var(--disp);font-stretch:105%}
+.seg button+button{border-left:2px solid var(--o)}.seg button[aria-pressed=true]{background:var(--forest);color:#fdf7ec}
+.txt{height:48px;padding:0 14px;border:2px solid var(--o);border-radius:12px;background:var(--field);width:100%;font-size:16px}
+.lbl{display:block;font-weight:700;margin:0 0 6px}
+.step{display:inline-flex;align-items:center;border:2px solid var(--o);border-radius:12px;background:var(--field)}
+.step button{width:42px;height:40px;border:0;background:none;font:700 22px/1 "DM Sans"}
+.step button:hover{background:var(--none-bg)}
+.step input{width:2.4em;height:40px;text-align:center;border:0;border-inline:2px solid var(--line);background:none;font:800 17px var(--disp);-moz-appearance:textfield;appearance:textfield}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 5px;border-radius:8px;font:800 12.5px var(--disp);font-stretch:105%;white-space:nowrap;border:1.5px solid currentColor}
+.pill svg{width:16px;height:16px}
+.s-good{background:var(--good-bg);color:var(--good)}.s-warn{background:var(--warn-bg);color:var(--warn)}.s-bad{background:var(--bad-bg);color:var(--bad)}.s-none{background:var(--none-bg);color:var(--none)}
+.bar{position:relative;height:16px;border-radius:7px;background:var(--none-bg);border:2px solid var(--o)}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--c,var(--sand));transition:width .5s}
+.bar .pace{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);display:flex;align-items:center;gap:10px;background:var(--sand);color:#2a1f00;border:2px solid #1f3a2a;box-shadow:3px 3px 0 #1f3a2a;padding:6px 16px 6px 6px;border-radius:14px;font:800 15px var(--disp);opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw}
+.toast svg.husky{width:40px;height:44px;flex:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:95;pointer-events:none;animation:fall 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.husky{overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="hk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a352"/><stop offset=".45" stop-color="#f6d79c"/><stop offset="1" stop-color="#fce9c2"/></linearGradient></defs>
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M6.5 7h11l-1.6 14.2a1 1 0 0 1-1 .8H9.1a1 1 0 0 1-1-.8z"/><rect x="5" y="4" width="14" height="2.4" rx="1"/><rect x="12.6" y="0.5" width="1.6" height="4" rx=".6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.6 10.2a1 1 0 0 1-1 .8H6.1a1 1 0 0 1-1-.8z"/><rect x="2" y="6" width="20" height="2.8" rx="1"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.8 9h14.4l1 12a1 1 0 0 1-1 1H4.8a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-bottle" viewBox="0 0 24 24"><rect x="10" y="1.5" width="4" height="2.6" rx=".5"/><path d="M9.6 5h4.8L16 8v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8z"/></symbol>
+<symbol id="i-cutlery" viewBox="0 0 24 24"><ellipse cx="7.5" cy="6" rx="2.6" ry="3.8"/><rect x="6.8" y="9" width="1.4" height="13" rx=".7"/><path d="M13.5 2h1v5h1V2h1v5h1V2h1v6a3 3 0 0 1-2 2.8V22h-1.6V10.8a3 3 0 0 1-2-2.8z"/></symbol>
+<symbol id="i-straw" viewBox="0 0 24 24"><path d="M13.2 3.6l2 .5-5 17.9-2-.5z"/><path d="M13.2 3.6L18.3 2l.6 1.9-5.1 1.6z"/></symbol>
+<symbol id="i-other" viewBox="0 0 24 24"><path d="M12 2l9 4.5v11L12 22l-9-4.5v-11z" opacity=".45"/><path d="M12 11l9-4.5v11L12 22z"/><path d="M3 6.5L12 11v11l-9-4.5z" opacity=".75"/></symbol>
+<symbol id="i-any" viewBox="0 0 24 24"><path d="M4 21C4 11 10 4 21 3c-1 11-7 17-17 18z"/></symbol>
+<symbol id="t-wrap" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="13" rx="2"/><rect x="13" y="7" width="8" height="14" rx="2" opacity=".6"/></symbol>
+<symbol id="t-pledge" viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4z"/><path d="M14 15h6l-6 6z" opacity=".5"/></symbol>
+<symbol id="t-log" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm2 4v10h14V10z"/><rect x="7" y="2" width="2" height="4" rx="1"/><rect x="15" y="2" width="2" height="4" rx="1"/><rect x="7" y="12" width="4" height="4" rx="1"/></symbol>
+<symbol id="t-quest" viewBox="0 0 24 24"><path d="M12 2l2.9 6.2 6.8.8-5 4.6 1.4 6.7L12 17l-6.1 3.3 1.4-6.7-5-4.6 6.8-.8z"/></symbol>
+<symbol id="t-friends" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M1 20a7 7 0 0 1 14 0z"/><circle cx="17" cy="9" r="3" opacity=".7"/><path d="M14.5 14.4A6 6 0 0 1 23 20h-6a8.5 8.5 0 0 0-2.5-5.6z" opacity=".7"/></symbol>
+<symbol id="s-check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="s-warn" viewBox="0 0 24 24"><rect x="10.3" y="3.5" width="3.4" height="11.5" rx="1.7"/><circle cx="12" cy="19.2" r="2.1"/></symbol>
+<symbol id="s-x" viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="s-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 1.5c1 4.2 6.5 6.4 6.5 12.5a6.5 6.5 0 0 1-13 0c0-3.2 1.6-5.3 3.2-6.4 0 2.1 1 3.2 2.1 3.2-1-3.2 0-6.4 1.2-9.3z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 10.5h10l-4.2-4.2L13 4l8 8-8 8-2.2-2.3 4.2-4.2H5z"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--o)}
+.top .r1{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 max(4.5vw,16px);max-width:1290px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo b{display:inline-block;background:var(--sand);color:#2a1f00;border:2px solid var(--o);border-radius:8px;padding:0 7px;font:900 17px/1.5 var(--disp);font-stretch:118%;transform:rotate(-4deg);box-shadow:2px 2px 0 var(--o)}
+.logo span{font:800 17px var(--disp);font-stretch:108%}
+.acct{display:flex;align-items:center;gap:8px;text-decoration:none;padding:2px 12px 2px 4px;border:2px solid var(--o);border-radius:12px;background:var(--paper);font:800 15px var(--disp);box-shadow:2px 2px 0 var(--o)}
+.acct svg.husky{width:30px;height:33px}
+.acct[aria-current=page]{background:var(--sand);color:#2a1f00}
+/* bottom tab bar, on every screen size */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;gap:4px;background:var(--paper);border-top:2px solid var(--o);padding:6px 8px calc(7px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;flex:1;max-width:120px;padding:5px 4px;border-radius:12px;text-decoration:none;font:800 12.5px var(--disp);font-stretch:105%;border:2px solid transparent}
+.tabs a svg{width:24px;height:24px}
+.tabs a:hover{border-color:var(--line)}
+.tabs a[aria-current=page]{background:var(--forest);color:#fdf7ec;border-color:var(--o)}
+.hud{background:var(--forest);color:#f1eadc;border-top:2px solid var(--o)}
+.hud .r2{display:flex;align-items:center;gap:12px 16px;padding:7px max(4.5vw,16px);max-width:1290px;margin:0 auto}
+.star{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--sand);color:#2a1f00;border:2px solid #0b1710;border-radius:4px 50% 4px 50%;font:900 16px var(--disp)}
+.lvtxt{flex:none;line-height:1.15}.lvtxt b{display:block;font:800 15px var(--disp);font-stretch:108%}.lvtxt small{font-size:12px;opacity:.8}
+.xp{flex:1;max-width:460px}.xp .bar{height:18px;background:#0f2017;border-color:#0b1710}
+.xp .bar b{position:absolute;inset:0;display:grid;place-items:center;font:800 11.5px var(--disp);color:#fff;mix-blend-mode:difference;z-index:1}
+.xp small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.nq{margin-left:auto;display:flex;align-items:center;gap:6px;text-decoration:none;max-width:400px}
+.nq svg.husky{width:40px;height:44px;flex:none;animation:bob 2.4s ease-in-out infinite}
+.bub{position:relative;background:var(--paper);color:var(--ink);border:2px solid var(--o);border-radius:12px;padding:4px 11px 5px;box-shadow:2px 2px 0 var(--o);font-weight:700;font-size:14px;line-height:1.25}
+.hud .bub{background:var(--sand);color:#2a1f00;border-color:#0b1710;box-shadow:2px 2px 0 #0b1710}
+.bub::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:8px solid var(--o)}
+.hud .bub::before{border-right-color:#0b1710}
+.bub em{display:block;font:800 12px var(--disp);font-style:normal;opacity:.75}
+@media(max-width:700px){.logo span{display:none}.xp small,.lvtxt small{display:none}}
+@media(max-width:560px){.lvtxt{display:none}.bub em{display:none}.nq{max-width:50vw}.xp{min-width:100px}.bub{font-size:13px;padding:4px 9px}#nextQt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nq svg.husky{width:34px;height:38px}}
+</style>
+<header class="top">
+  <div class="r1">
+    <a class="logo" href="#wrapped" aria-label="BYO Wrapped and Pledge, home"><b>BYO</b><span>Wrapped &amp; Pledge</span></a>
+    <a class="acct" href="#account" data-r="account" id="acct"></a>
+  </div>
+  <div class="hud">
+    <div class="r2">
+      <div class="star" aria-hidden="true"><span id="lvN">1</span></div>
+      <div class="lvtxt"><b id="lvName">Seedling</b><small id="lvSub">Level 1</small></div>
+      <div class="xp"><div class="bar" role="progressbar" aria-label="XP to next level" id="xpBar" aria-valuemin="0" aria-valuemax="100"><i id="xpFill" style="width:0"></i><b id="xpIn"></b></div><small id="xpTxt"></small></div>
+      <a class="nq" id="nextQ" href="#quests"><span id="nqHusky"></span><span class="bub"><em>Husky says, next quest:</em><span id="nextQt">Unwrap your year</span></span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= WRAPPED ================= -->
+<style>
+.hero{background:var(--forest);color:#f1eadc;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,4vw,50px);align-items:center}
+.hero h1{font-size:clamp(40px,6.2vw,74px);line-height:.98;margin:6px 0 16px}
+.hero p{margin:0 0 22px;max-width:44ch;color:#d3dfd5;font-size:clamp(16px,1.5vw,18px)}
+.hero .btn{--o:#0b1710}
+.say{display:inline-block;font:700 clamp(24px,2.6vw,30px)/1 var(--hand);color:var(--sand);transform:rotate(-3deg)}
+.path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;font:800 13.5px var(--disp);font-stretch:105%}
+.path span{padding:5px 10px;border-radius:8px;border:2px solid #4d6b58}
+.path span.on{background:var(--sand);color:#2a1f00;border-color:#0b1710}
+.path i{width:14px;height:2px;background:#4d6b58}
+.stagehero{position:relative;height:clamp(290px,31vw,390px)}
+.mini{position:absolute;top:2%;left:61%;width:37%;aspect-ratio:9/15;border-radius:18px;border:2.5px solid #0b1710;padding:7%;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size;box-shadow:5px 5px 0 #0b1710}
+.mini span{font-weight:700;font-size:max(12px,7cqw);line-height:1.2}
+.mini b{font:900 19cqw/.95 var(--disp);font-stretch:110%;overflow-wrap:anywhere}
+.mini small{font-size:max(12px,6.5cqw)}
+.m1{background:var(--terra);color:#1f0c06;transform:translateX(-112%) rotate(-9deg) translateY(6%)}
+.m2{background:var(--sand);color:#2a1f00;transform:translateX(-50%);z-index:2}
+.m3{background:var(--lilac);color:#1d1433;text-align:right;align-items:flex-end;transform:translateX(12%) rotate(9deg) translateY(6%)}
+
+/* Wrapped preview cards: decorative details use the original site's palette and fonts. */
+.stagehero .mini{padding:6% 5%;overflow:hidden;isolation:isolate}
+.stagehero .mini:before{content:"";position:absolute;z-index:-1;width:125%;aspect-ratio:1;border:2px solid currentColor;border-radius:50%;opacity:.18;left:-35%;top:24%}
+.stagehero .mini:after{content:"";position:absolute;z-index:-1;width:72%;aspect-ratio:1;border:2px dashed currentColor;border-radius:50%;opacity:.25;right:-32%;bottom:8%}
+.stagehero .mini .mini-eyebrow{font:900 7cqw/1.05 var(--disp);letter-spacing:.04em;text-align:left;align-self:flex-start}
+.stagehero .mini .mini-art{display:flex;align-items:center;justify-content:center;gap:3cqw;width:100%;height:27%;position:relative}
+.stagehero .mini .mini-art svg{position:static;width:25%;height:75%;transform:rotate(-12deg);filter:none;animation:none}
+.stagehero .mini .mini-art svg:nth-child(2){transform:rotate(10deg)}
+.stagehero .mini .mini-art span{font:900 17cqw/1 var(--disp)}
+.stagehero .mini .mini-art-planet svg{width:42%;height:90%;transform:rotate(-20deg)}
+.stagehero .mini .mini-stat{width:100%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2cqw}
+.stagehero .mini .mini-stat span{font-size:6.5cqw;line-height:1.05}
+.stagehero .mini .mini-stat b{font-size:clamp(17px,18cqw,44px);line-height:1;overflow-wrap:anywhere}
+.stagehero .mini .mini-stat small{font-size:6cqw;line-height:1.1}
+.stagehero .mini .mini-footer{font:800 5cqw/1.1 var(--disp);letter-spacing:.03em;align-self:flex-start;text-align:left}
+.stagehero svg.husky{position:absolute;left:-7%;bottom:-12%;width:33%;height:auto;z-index:3;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(4px 5px 0 rgba(0,0,0,.35))}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:clamp(22px,4vw,52px);align-items:start}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.presets>span{color:var(--muted);font-size:14px}
+.chip{min-height:38px;padding:0 13px;border-radius:10px;border:2px solid var(--o);background:var(--field);font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--forest);color:#fdf7ec}
+.irow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:2px dashed var(--line)}
+.icb{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--bg);border:2px solid var(--line)}
+.ic{width:26px;height:26px}
+.nm b{display:block;line-height:1.25}.nm small{color:var(--muted);font-size:13px}
+.rm{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:2px 0 2px 6px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 6.5em auto;gap:8px;padding:12px 0;border-top:2px dashed var(--line)}
+.rng{border-top:2px dashed var(--line);padding:14px 0}
+.rng label{display:flex;justify-content:space-between;gap:12px;font-weight:700;flex-wrap:wrap}
+.rng output{color:var(--terra);font-weight:800}
+.rng input[type=range]{width:100%;height:40px;accent-color:var(--forest)}
+.kit{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}.kit .txt{width:6.5em;height:44px}
+.cta{width:100%;min-height:56px;margin-top:8px;font-size:18px}
+.stage{position:sticky;top:130px}
+.phone{--cbg:#1f3a2a;--cink:#fff;position:relative;width:min(100%,370px);aspect-ratio:9/16;margin:0 auto;border-radius:24px;border:3px solid var(--o);overflow:hidden;background:var(--cbg);color:var(--cink);container-type:inline-size;cursor:pointer;user-select:none;box-shadow:6px 6px 0 var(--o);transition:background-color .35s}
+.bars{position:absolute;z-index:2;top:4cqw;left:5cqw;right:5cqw;display:flex;gap:1.4cqw}
+.bars span{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--cink) 28%,transparent);overflow:hidden}
+.bars i{display:block;height:100%;width:0;background:var(--cink)}.bars i.done{width:100%}.bars i.run{animation:fill 6s linear forwards}
+.phone.paused .bars i.run{animation-play-state:paused}@keyframes fill{to{width:100%}}
+.scard{position:absolute;inset:0;padding:12cqw 7cqw 11cqw;display:flex;flex-direction:column;gap:3.2cqw}.scard>*{margin:0}
+.enter>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(n+4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.k{font-size:max(14px,4.4cqw);font-weight:700;opacity:.88}
+.big{font:900 20cqw/.95 var(--disp);font-stretch:112%;letter-spacing:-.02em}.big.long{font-size:13.5cqw}
+.big small{font-size:max(15px,6cqw);letter-spacing:0;margin-left:1.5cqw;font-weight:800}
+.mid{font:900 9.2cqw/1.03 var(--disp);font-stretch:108%;text-wrap:balance;overflow-wrap:anywhere}
+.lead{font-size:max(14px,4.7cqw);line-height:1.35}.key{font-size:max(13px,3.6cqw);opacity:.8}
+.brand{position:absolute;left:7cqw;bottom:4.5cqw;font:800 max(13px,3.6cqw) var(--disp);opacity:.75;z-index:2}
+.tap{position:absolute;right:7cqw;bottom:4.5cqw;font-size:max(13px,3.6cqw);opacity:.75}
+.confetti{position:relative;flex:1;min-height:30cqw}.confetti svg{position:absolute;color:var(--cink)}
+.hero2{display:grid;grid-template-columns:20cqw minmax(0,1fr);gap:4cqw;align-items:center;padding:3cqw 0}.hic{width:20cqw;height:20cqw}
+.rank{list-style:none;padding:0;display:grid;gap:1.2cqw;margin-top:auto}
+.rank li{display:grid;grid-template-columns:8cqw minmax(0,1fr) auto;gap:2cqw;align-items:baseline;padding:2.2cqw 0;border-top:1px solid color-mix(in srgb,var(--cink) 30%,transparent);font-size:max(14px,4.4cqw)}
+.rank .n{font:900 max(14px,5cqw) var(--disp)}
+.grid{display:flex;flex-wrap:wrap;gap:1.4cqw;align-content:flex-start;flex:1;overflow:hidden}.grid svg{width:8.4cqw;height:8.4cqw;color:var(--cink)}
+.bars2{display:grid;gap:2.4cqw;margin-top:auto}
+.br{display:grid;grid-template-columns:22cqw minmax(0,1fr) 18cqw;gap:2.5cqw;align-items:center;font-size:max(13px,4cqw)}
+.br span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt{height:4.2cqw;border-radius:99px;background:color-mix(in srgb,var(--cink) 20%,transparent);overflow:hidden}.bt i{display:block;height:100%;background:var(--cink);border-radius:99px}
+.br b{text-align:right;white-space:nowrap}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4cqw;margin-top:auto}
+.sg{height:7cqw;border-radius:99px;background:color-mix(in srgb,var(--cink) 22%,transparent);overflow:hidden}.sg i{display:block;height:100%;background:var(--cink);border-radius:99px}
+.cal52{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:1.3cqw;margin-top:auto}.cal52 i{aspect-ratio:1;border-radius:30%;background:var(--cink)}
+.cal52 i.kit,.sw.kit{background:color-mix(in srgb,var(--cink) 30%,transparent)}
+.sw{display:inline-block;width:3cqw;height:3cqw;border-radius:30%;background:var(--cink);margin:0 1cqw 0 0;vertical-align:-.2em}.sw.free{margin-left:3cqw}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5cqw;padding:3cqw 0;border-block:1px solid color-mix(in srgb,var(--cink) 30%,transparent)}
+.sum b{display:block;font:900 6cqw/1.1 var(--disp);white-space:nowrap}.sum span{font-size:max(12px,3.5cqw);opacity:.85}
+.endrow{display:grid;grid-template-columns:24cqw minmax(0,1fr);gap:3cqw;align-items:end;margin-top:auto}
+.endrow svg.husky{width:24cqw;height:auto}
+.acts{display:flex;flex-direction:column;gap:2.2cqw}
+.acts button{min-height:44px;padding:0 4cqw;border-radius:12px;border:2px solid var(--cink);background:var(--cink);color:var(--cbg);font:800 max(14px,4.2cqw) var(--disp)}
+.acts button+button{background:transparent;color:var(--cink)}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.count{color:var(--muted);font-size:14px;min-width:4.5em;text-align:center}
+.nextstep{margin-top:18px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--o);background:var(--sand);color:#2a1f00;text-decoration:none;box-shadow:3px 3px 0 var(--o)}
+.nextstep b{display:block;font:800 16px var(--disp)}.nextstep small{font-size:13.5px}
+.nextstep svg{width:24px;height:24px;flex:none}
+.how{border-top:2px solid var(--line)}
+.how .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.how .col{box-shadow:none;border-color:var(--line);padding:16px}
+.how .col h3{margin:0 0 6px;font-size:17px}.how .col p{margin:0;color:var(--muted);font-size:14.5px}
+.how code{display:block;margin-top:10px;font:500 13.5px/1.45 "DM Sans";background:var(--bg);padding:8px 10px;border-radius:10px}
+.scroll{overflow-x:auto}
+.asm{border-collapse:collapse;width:100%;font-size:15px}
+.asm th{text-align:left;color:var(--muted);font-weight:500;padding:10px 12px;border-bottom:2px solid var(--line);white-space:nowrap}
+.asm td{padding:6px 12px;border-bottom:1px solid var(--line)}.asm .txt{width:6em;height:40px}
+@media(max-width:980px){.how .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.app,.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static}.stagehero{height:250px;max-width:440px;width:100%;margin:0 auto}}
+@media(max-width:520px){.how .cols{grid-template-columns:minmax(0,1fr)}.add{grid-template-columns:minmax(0,1fr) 5.5em}.add>button{grid-column:1/-1}.asm .txt{width:4.8em}.irow{grid-template-columns:40px minmax(0,1fr)}.irow .step{grid-column:2;justify-self:start}}
+</style>
+<section data-page="wrapped">
+  <header class="band hero">
+    <div class="wrap">
+      <div>
+        <span class="say">hi, I'm Husky!</span>
+        <h1>Your year in single-use, wrapped</h1>
+        <p>Key in the cups, boxes and bags you go through in a normal week. See what going BYO saves you, then pin a pledge and level it up with me.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-go="key-in">Key in my week</button><button class="btn w" data-go="w-h">See my Wrapped</button></div>
+        <div class="path" aria-label="How it works"><span class="on">Wrap</span><i></i><span>Pledge</span><i></i><span>Log</span><i></i><span>Level up</span></div>
+      </div>
+      <div class="stagehero" aria-hidden="true">
+        <div class="mini m1"><span class="mini-eyebrow">YOUR YEAR<br>IN REVIEW ✦</span><div class="mini-art mini-art-items"><svg><use href="#i-cup"/></svg><svg><use href="#i-box"/></svg><svg><use href="#i-bag"/></svg></div><div class="mini-stat"><span>Items a year</span><b id="f1">0</b><small>single-use</small></div><span class="mini-footer">LITTLE THINGS ADD UP ↗</span></div>
+        <div class="mini m2"><span class="mini-eyebrow">THE BYO<br>GLOW UP ✦</span><div class="mini-art mini-art-swap"><svg><use href="#i-bottle"/></svg><span>↻</span><svg><use href="#i-any"/></svg></div><div class="mini-stat"><span>Money saved</span><b id="f2">0</b><small>by going BYO</small></div><span class="mini-footer">REUSE. REPEAT. ♥</span></div>
+        <div class="mini m3"><span class="mini-eyebrow">SMALL SWAPS<br>BIG ENERGY ✦</span><div class="mini-art mini-art-planet"><svg><use href="#i-any"/></svg><span>✦</span></div><div class="mini-stat"><span>CO₂e avoided</span><b id="f3">0</b><small>kg a year</small></div><span class="mini-footer">YOUR BYO MOMENT ↗</span></div>
+        <span id="heroHusky"></span>
+      </div>
+    </div>
+  </header>
+  <div class="band" id="key-in">
+    <div class="wrap app">
+      <section class="panel" aria-labelledby="in-h">
+        <div class="rib"><h2 id="in-h">Key in your week</h2></div>
+        <p class="sub" style="margin-top:0">Roughly how many of each in a normal week? Your Wrapped updates as you go.</p>
+        <div style="margin-top:16px" id="nickWrap"><label class="lbl" for="wNick">Nickname</label><input class="txt" id="wNick" maxlength="20" autocomplete="nickname" placeholder="Shows on your Wrapped"></div>
+        <div id="rows"></div>
+        <form class="add" id="addForm" autocomplete="off">
+          <input class="txt" id="addName" maxlength="24" placeholder="Add an item, e.g. cling wrap" aria-label="New item name" spellcheck="true" autocorrect="on">
+          <input class="txt" id="addN" type="number" min="0" max="99" inputmode="numeric" placeholder="Per wk" aria-label="New item per week">
+          <button type="submit" class="btn b sm">Add</button>
+        </form>
+        <div class="rng"><label for="rate">How often will you bring your own? <output id="rateOut"></output></label><input type="range" id="rate" min="10" max="100" step="5"></div>
+        <button type="button" class="btn g cta" id="play">Play my Wrapped</button>
+      </section>
+      <section class="stage" aria-labelledby="w-h">
+        <h2 id="w-h" style="font-size:30px;margin-bottom:12px">Your Wrapped</h2>
+        <div class="phone" id="phone" tabindex="0" aria-live="polite" aria-roledescription="story">
+          <div class="bars" id="bars"></div><div class="scard" id="scard"></div><div class="brand">BYO Wrapped</div>
+        </div>
+        <div class="ctrls"><button type="button" class="btn w sm" id="prev">Back</button><span class="count" id="count"></span><button type="button" class="btn w sm" id="next">Next</button><button type="button" class="btn p sm" id="auto">Autoplay</button></div>
+        <section class="panel" id="personalityInfo" aria-labelledby="personalityHeading" style="margin:18px 0">
+          <div class="rib"><span>A little more about you ✨</span></div>
+          <h3 id="personalityHeading">Understand my BYO personality</h3>
+          <div id="personalityResult" aria-live="polite"></div>
+          <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">Help me understand the other personalities</summary><div id="personalityTypes" style="margin-top:12px"></div></details>
+          <p class="note">Just for fun: your result is based on the item you use most, not a personality test. It can change as your habits change.</p>
+        </section>
+        <a class="nextstep" href="#pledge" id="toPledge"><svg aria-hidden="true"><use href="#t-pledge"/></svg><span><b>Next: pin your green pledge</b><small>Your Wrapped comes with you, so you can set a goal that fits.</small></span></a>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLEDGE ================= -->
+<style>
+.phead{border-bottom:2px solid var(--o);background:var(--forest);color:#f1eadc}
+[data-page=pledge] .phead{background:var(--terra);color:#1f0c06}[data-page=log] .phead{background:var(--sand);color:#2a1f00}[data-page=quests] .phead{background:var(--lilac);color:#1d1433}[data-page=friends] .phead{background:var(--blue);color:#fff}
+.phead .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+.phead .sub{color:inherit;opacity:.85}
+.phead .seg{--o:#1f3a2a;color:#1f3a2a;background:#fffaf1}
+.phead .ph{display:flex;align-items:flex-end;gap:14px}
+.phead .ph svg.husky{width:88px;height:auto;flex:none;margin-bottom:-4px}
+.pl-grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:22px}
+.recap{position:sticky;top:130px;background:var(--forest);color:#f1eadc}
+.recap .rib>span{color:var(--sand)}
+.recap h3{font-size:20px;margin:2px 0 8px}
+.recap .rk{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #4d6b58;font-size:14.5px}
+.recap .rk b{font:800 16px var(--disp);text-align:right}
+.recap .tops{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.recap .tops span{font-size:13px;padding:3px 9px;border-radius:8px;border:1.5px solid #4d6b58}
+.recap .who{display:inline-block;margin-top:12px;padding:5px 11px;border-radius:9px;background:var(--sand);color:#2a1f00;font:800 14px var(--disp);transform:rotate(-2deg)}
+.recap a{color:var(--sand)}
+.recap .btn{--o:#0b1710}
+.composer{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:22px 28px;align-items:start}
+.ed-note{--nc:#f3c969;position:relative;aspect-ratio:1;background:var(--nc);border-radius:4px;padding:30px 22px 20px;border:2px solid rgba(31,58,42,.25);box-shadow:5px 6px 0 rgba(31,58,42,.35);transform:rotate(-1.5deg);transition:border-radius .3s}
+.ed-note::before{content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;background:rgba(255,255,255,.6);transform:rotate(2deg)}
+.ed-note.leaf{border-radius:6px 62% 6px 62%;padding:40px 38px 34px 34px}.ed-note.leaf::before{display:none}
+.ed-note textarea{width:100%;height:100%;border:0;background:transparent;resize:none;font:700 clamp(24px,2.4vw,29px)/1.12 var(--hand);color:#2a2410;outline:none}
+.ed-note textarea::placeholder{color:rgba(42,36,16,.45)}
+.fixmsg{min-height:22px;font-size:13px;color:var(--muted);margin-top:14px}
+.fixmsg button{border:0;background:none;text-decoration:underline;font-weight:700;font-size:13px;padding:0 4px}
+.optrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.optrow>b{font-size:14px;min-width:4.5em}
+.sw2{width:36px;height:36px;border-radius:9px;border:2px solid var(--o)}.sw2[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--o)}
+.sugg{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.sugg button{text-align:left;border:2px solid var(--o);background:var(--field);border-radius:12px;padding:9px 13px;font-size:14.5px;line-height:1.35;box-shadow:2px 2px 0 var(--o)}
+.sugg button small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.goal{line-height:2.6;font-size:17px;border:2px dashed var(--line)}
+.goal select{height:40px;border:2px solid var(--o);border-radius:10px;background:var(--field);padding:0 8px;font-weight:700;vertical-align:middle}
+.goal .step{vertical-align:middle}.goal .hint{display:block;line-height:1.4;font-size:13px;color:var(--muted);margin-top:6px}
+.boardband{background:light-dark(#e8dcc6,#22362a);border-top:2px solid var(--o)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 24px;margin-top:22px}
+.pn{--nc:#f3c969;position:relative;background:var(--nc);min-height:196px;padding:26px 18px 14px;border-radius:3px;box-shadow:4px 5px 0 rgba(20,30,20,.35);display:flex;flex-direction:column;gap:10px;color:#2a2410}
+.pn:nth-child(3n+1){transform:rotate(-1.6deg)}.pn:nth-child(3n+2){transform:rotate(1.2deg)}.pn:nth-child(3n){transform:rotate(-.4deg)}
+.pn::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--terra);border:2px solid #1f3a2a}
+.pn.leaf{border-radius:5px 52% 5px 52%;padding:30px 24px 22px}.pn.leaf::before{background:var(--forest)}
+.pn p{margin:0;font:700 24px/1.1 var(--hand);overflow-wrap:anywhere}
+.pn .gl{font-size:13px;font-weight:500;opacity:.85}
+.pn .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pn .tools{display:flex;gap:4px}.pn .tools button{border:0;background:rgba(255,255,255,.55);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:700;color:#2a2410}
+.pn.archived{opacity:.6}.pn .by{font-size:12.5px;opacity:.75}
+@media(max-width:1000px){.composer{grid-template-columns:minmax(0,1fr)}.ed-note{max-width:330px;width:100%;margin:0 auto}}
+@media(max-width:820px){.pl-grid{grid-template-columns:minmax(0,1fr)}.recap{position:static}}
+@media(max-width:520px){.board{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 14px}.pn p{font-size:21px}.phead .ph svg.husky{width:64px}}
+</style>
+<section data-page="pledge" class="hide">
+  <header class="band phead">
+    <div class="wrap"><div class="ph"><span id="plHusky"></span><div><h1>Make your green pledge</h1></div></div>
+    <p class="sub">Look back at your Wrapped, write one BYO habit you'll actually keep, and pin it. Every pledge you keep earns XP.</p></div>
+  </header>
+  <div class="band" style="padding-top:8px">
+    <div class="wrap pl-grid">
+      <aside class="panel recap" id="recap" aria-label="Your Wrapped recap"></aside>
+      <div class="panel">
+        <div class="composer">
+          <div>
+            <div class="ed-note" id="edNote"><textarea id="noteText" maxlength="140" rows="5" spellcheck="true" autocorrect="on" autocapitalize="sentences" aria-label="Your pledge" placeholder="I'll bring my own tumbler for every bubble tea run."></textarea></div>
+            <div class="fixmsg" id="fixMsg" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="optrow"><b>Colour</b><span id="swatches" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+            <div class="optrow"><b>Shape</b><span class="seg" id="shapeSeg"><button type="button" data-v="note" aria-pressed="true">Sticky note</button><button type="button" data-v="leaf" aria-pressed="false">Leaf</button></span></div>
+            <p class="lbl" style="margin-top:6px">Ideas from your Wrapped</p>
+            <div class="sugg" id="sugg"></div>
+          </div>
+        </div>
+        <div class="goal" id="goalBox" style="margin-top:14px;padding:14px;border-radius:16px;background:rgba(0,0,0,.18)">
+          <b>Make it trackable:</b> I'll
+          <select id="gKind" aria-label="Goal type"><option value="byo">bring my own</option><option value="max">use at most</option></select>
+          <span class="step"><button type="button" data-g="-1" aria-label="Less">−</button><input id="gN" type="number" min="0" max="99" value="3" inputmode="numeric" aria-label="Goal number"><button type="button" data-g="1" aria-label="More">+</button></span>
+          <span id="gUnit">times</span> for <select id="gItem" aria-label="Item"></select>
+          every <select id="gPer" aria-label="Check-in period"><option value="week">week</option><option value="month">month</option></select>
+          for <select id="gLen" aria-label="How long"></select>
+          <span class="hint" id="gHint"></span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button type="button" class="btn r" id="pinBtn">Pin my pledge</button><button type="button" class="btn w hide" id="cancelEdit">Cancel edit</button></div>
+      </div>
+    </div>
+  </div>
+  <section class="band boardband" aria-labelledby="board-h">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 id="board-h">Your pledge board</h2><a class="btn g sm" href="#quests">Check in on my pledges</a></div>
+      <div class="board" id="board"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= LOG ================= -->
+<style>
+.log-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start;margin-top:22px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calhead .btn{width:44px;padding:0}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow span{text-align:center;font:800 12.5px var(--disp);color:var(--muted);padding-bottom:4px}
+.day{position:relative;aspect-ratio:1/1.05;border-radius:10px;border:2px solid var(--line);background:var(--field);padding:5px 6px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;font:800 14px var(--disp);min-height:44px}
+.day small{font:500 11px/1.1 "DM Sans"}
+.day.out{opacity:.35}.day.fut{background:transparent;cursor:not-allowed;opacity:.5}
+.day.today{border-color:var(--o)}.day.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.day.d-good{background:var(--good-bg)}.day.d-warn{background:var(--warn-bg)}.day.d-bad{background:var(--bad-bg)}.day.d-zero{background:var(--none-bg)}
+.day .sym{position:absolute;right:4px;top:4px;width:17px;height:17px}
+.d-good .sym{color:var(--good)}.d-warn .sym{color:var(--warn)}.d-bad .sym{color:var(--bad)}.d-zero .sym{color:var(--good)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:16px;height:16px;border-radius:5px;border:1.5px solid var(--line)}
+.erow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0;border-top:2px dashed var(--line)}
+.erow .cnt{grid-column:2;display:flex;gap:10px 18px;flex-wrap:wrap}
+.erow .cnt label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700;color:var(--muted)}.erow .cnt label.b{color:var(--good)}
+.etot{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.etot span{padding:6px 10px;border-radius:10px;background:var(--bg);font-size:13.5px}.etot b{font:900 18px var(--disp);margin-right:4px}
+@media(max-width:820px){.log-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.day{padding:4px;border-radius:8px}.day small{display:none}.dow,.days{gap:4px}}
+</style>
+<section data-page="log" class="hide">
+  <header class="band phead">
+    <div class="wrap"><div class="ph"><span id="logHusky"></span><div><div class="rib" style="--c:var(--grn);margin:0 0 8px"><span>+2 XP per BYO</span></div><h1>Log it</h1></div></div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Log mode"><button type="button" data-v="daily">Daily</button><button type="button" data-v="weekly">Weekly</button></div></div>
+  </header>
+  <div class="band" style="padding-top:8px">
+    <div class="wrap log-grid">
+      <div class="panel">
+        <div class="calhead"><button type="button" class="btn b" id="mPrev" aria-label="Previous month">‹</button><h3 id="mTitle" style="font-size:26px"></h3><button type="button" class="btn b" id="mNext" aria-label="Next month">›</button></div>
+        <div class="dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="days" id="days"></div>
+        <div class="legend"><span><i style="background:var(--good-bg)"></i>Mostly BYO</span><span><i style="background:var(--warn-bg)"></i>Mixed</span><span><i style="background:var(--bad-bg)"></i>Mostly single-use</span><span><i style="background:var(--none-bg)"></i>Nothing used</span><span><i style="background:var(--field)"></i>Not logged</span></div>
+      </div>
+      <div class="panel" id="entry" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUESTS / CHECK-IN ================= -->
+<style>
+.wk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:22px}
+.hk-say{display:flex;align-items:flex-end;gap:10px;margin-bottom:6px}
+.hk-say svg.husky{width:72px;height:auto;flex:none}
+.strip{display:grid;gap:6px;margin-top:12px}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:10px;border:2px solid var(--line);background:var(--field);text-decoration:none;font:800 12.5px var(--disp)}
+.strip a svg{width:22px;height:22px}.strip a small{font:500 11.5px "DM Sans";color:var(--muted)}
+.strip a.d-good{background:var(--good-bg);color:var(--good)}.strip a.d-warn{background:var(--warn-bg);color:var(--warn)}.strip a.d-bad{background:var(--bad-bg);color:var(--bad)}.strip a.d-zero{background:var(--none-bg);color:var(--good)}
+.strip a.today{border-color:var(--o)}.strip a.fut{opacity:.45;pointer-events:none}
+.meter{margin-top:14px}
+.meter .lab{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;flex-wrap:wrap;margin-bottom:4px}.meter .lab b{font:900 17px var(--disp)}
+.streak{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 12px;border-radius:12px;background:var(--bg)}
+.streak svg{width:30px;height:30px;color:var(--terra);flex:none}.streak b{font:900 22px var(--disp)}
+.quests{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.quests li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--field)}
+.quests li .bx{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:7px;display:grid;place-items:center}
+.quests li .bx svg{width:18px;height:18px}
+.quests li b{display:block}
+.quests li.done{background:var(--good-bg);border-color:transparent}.quests li.done .bx{background:var(--good);border-color:var(--good);color:var(--paper)}
+.quests li.done b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.quests li.next{border-color:var(--o);box-shadow:3px 3px 0 var(--o)}
+.quests li.lock{opacity:.6}.quests li.lock .bx{border-style:dashed}
+.quests small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.xpc{font:900 13px var(--disp);padding:3px 8px;border-radius:8px;background:var(--sand);color:#2a1f00;border:1.5px solid #1f3a2a;white-space:nowrap}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.goals{display:grid;gap:16px;margin-top:14px}
+.gc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px}
+.gsym{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;border:2px solid currentColor;transform:rotate(-4deg)}
+.gsym svg{width:30px;height:30px}
+.gc h3{font:700 27px/1.05 var(--hand);margin-bottom:4px}
+.gline{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gc .bar{margin-top:14px}
+.pnum{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap;margin-top:6px}
+.prompt{margin-top:14px;padding:13px 15px;border-radius:12px;border:2px solid var(--o)}
+.prompt.up{background:var(--good-bg)}.prompt.down{background:var(--bad-bg)}.prompt.fin{background:var(--sand);color:#2a1f00}
+.prompt p{margin:0 0 10px;font-weight:700}.prompt .btns{display:flex;flex-wrap:wrap;gap:8px}
+.tips{margin:10px 0 0;padding-left:20px;font-size:14.5px}.tips li{margin:3px 0}
+.hist{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.hist span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center}.hist span svg{width:15px;height:15px}
+@media(max-width:860px){.wk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gc{grid-template-columns:minmax(0,1fr)}.gsym{width:42px;height:42px}}
+</style>
+<section data-page="quests" class="hide">
+  <header class="band phead">
+    <div class="wrap"><div class="ph"><span id="qHusky"></span><div><div class="rib" style="--c:var(--pur);margin:0 0 8px"><span id="ciTag">This week</span></div><h1 id="ciTitle">Check-in</h1></div></div>
+    <div class="seg" id="freqSeg" role="group" aria-label="Check-in every"><button type="button" data-v="week">Weekly</button><button type="button" data-v="month">Monthly</button></div></div>
+  </header>
+  <div class="band" style="padding-top:8px">
+    <div class="wrap">
+      <div class="wk">
+        <div class="panel" id="wkCard"></div>
+        <div class="panel"><div class="qhead"><div class="rib" style="--c:var(--yel);margin:0"><h2 style="font-size:26px">Quests</h2></div><span class="xpc" id="qCount"></span></div><ul class="quests" id="quests" style="margin-top:14px"></ul></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:36px"><h2>Your pledges</h2><a class="btn r sm" href="#pledge">New pledge</a></div>
+      <div class="goals" id="goals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FRIENDS ================= -->
+<style>
+.fr-grid{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:clamp(20px,3vw,34px);align-items:start;margin-top:22px}
+.tcard{background:var(--sand);color:#2a1f00;border-width:2.5px;box-shadow:5px 5px 0 var(--o);transform:rotate(-1deg)}
+.tcard .top2{display:flex;align-items:center;gap:12px}
+.tcard .star{width:52px;height:52px;font-size:22px;background:var(--forest);color:var(--sand)}
+.tcard h3{font-size:24px}.tcard .lvl{font-weight:700;font-size:14px}
+.tcard .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tcard .st div{background:rgba(255,255,255,.5);border-radius:10px;padding:8px}
+.tcard .st b{display:block;font:900 22px var(--disp)}.tcard .st span{font-size:12px}
+.addf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+.lb{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.lb li{display:grid;grid-template-columns:32px 40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--field);border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.lb li.you{border-color:var(--o);box-shadow:3px 3px 0 var(--o)}
+.lb .rk{font:900 20px var(--disp);text-align:center}.lb li:nth-child(1) .rk{color:var(--terra)}
+.lb .star{width:36px;height:36px;font-size:14px}.lb li:not(.you) .star{background:var(--lilac)}
+.lb .nm2 b{display:block}.lb .nm2 small{display:block;color:var(--muted);font-size:13px}
+.lb .sc{text-align:right}.lb .sc b{font:900 22px var(--disp);display:block}.lb .sc small{font-size:12px;color:var(--muted)}
+.lb .x{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
+@media(max-width:820px){.fr-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.lb li{grid-template-columns:24px 34px minmax(0,1fr) auto;gap:8px;padding:10px}}
+</style>
+<section data-page="friends" class="hide">
+  <header class="band phead">
+    <div class="wrap"><div class="ph"><span id="frHusky"></span><div><div class="rib" style="--c:var(--cyan);margin:0 0 8px"><span>Leaderboard</span></div><h1>BYO with friends</h1></div></div></div>
+  </header>
+  <div class="band" style="padding-top:8px">
+    <div class="wrap fr-grid">
+      <div>
+        <div id="myCard"></div>
+        <div class="panel" style="margin-top:22px">
+          <h3>Add a friend</h3>
+          <form class="addf" id="addF"><input class="txt" id="fName" maxlength="16" placeholder="Their username" aria-label="Friend's username" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="btn g sm" type="submit">Add</button></form>
+          <p class="note" id="fMsg"></p>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="seg" id="lbSeg" role="group" aria-label="Leaderboard"><button type="button" data-v="friends" aria-pressed="true">Friends</button><button type="button" data-v="all" aria-pressed="false">Everyone</button></div><button type="button" class="btn b sm" id="lbRefresh">Refresh</button></div>
+        <p class="note">Ranked by BYO this week (Monday to Sunday), then XP.</p>
+        <ol class="lb" id="lb"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACCOUNT ================= -->
+<style>
+.ac-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.authbox .seg{margin-bottom:16px}
+.pw{position:relative}.pw .txt{padding-right:52px}
+.pw button{position:absolute;right:6px;top:4px;width:40px;height:40px;border:0;background:none;color:var(--muted)}
+.pw button svg{width:22px;height:22px}
+.field{margin-bottom:14px}
+.authf{margin-top:14px}
+.err{color:var(--bad);font-size:14px;font-weight:700;min-height:20px;margin:6px 0 0}
+.demo{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:0 0 14px}
+@media(max-width:820px){.ac-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-page="account" class="hide">
+  <header class="band phead">
+    <div class="wrap"><div class="ph"><span id="acHusky"></span><div><div class="rib" style="--c:var(--grn);margin:0 0 8px"><span>Your account</span></div><h1 id="acTitle">Join the game</h1></div></div></div>
+  </header>
+  <div class="band" style="padding-top:8px"><div class="wrap" id="acBody"></div></div>
+</section>
+
+<!-- ================= ADMIN ================= -->
+<style>
+#adSeg{display:flex;flex-wrap:wrap;overflow:visible;max-width:100%;margin-top:20px}#adSeg button{flex:1 1 auto;border-left:0;border-radius:8px;min-height:44px}#adSeg button+button{border-left:0}.team-intro{margin:0 0 15px}.team-intro p{margin:7px 0 0}.download-list{display:grid;gap:12px;margin-top:16px}.download-item{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.download-item p{margin:4px 0 0;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:18px}
+.kpi span{font-size:13.5px;color:var(--muted);font-weight:700}.kpi b{display:block;font:900 34px/1.1 var(--disp);margin-top:6px}.kpi small{font-size:12.5px;color:var(--muted)}
+.ad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.hb{display:grid;gap:8px;margin-top:12px}
+.hb div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.hb .t{height:16px;border-radius:0 4px 4px 0;background:var(--none-bg);overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--forest);border-radius:0 4px 4px 0}
+.hb b{text-align:right}
+.stt{display:grid;gap:10px;margin-top:12px}.stt div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tblwrap{overflow:auto;max-height:560px;border:2px solid var(--o);border-radius:16px;margin-top:12px;background:var(--paper)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12.5px;color:var(--muted);padding:10px;border-bottom:2px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--paper)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr.u{cursor:pointer}.tbl tr.u:hover td{background:var(--bg)}
+.tbl .num{text-align:right;white-space:nowrap}.tbl .det td{background:var(--bg)}
+.adbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;padding:24px;border-radius:16px;border:2px solid var(--o)}
+.wall:fullscreen{overflow:auto;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-content:start;padding:48px}
+.wall:fullscreen .pn p{font-size:30px}
+@media(max-width:1000px){.ad-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-page="admin" class="hide">
+  <header class="band phead">
+    <div class="wrap"><div><div class="rib" style="--c:var(--red);margin:0 0 8px"><span>Team only</span></div><h1>Team space</h1><p class="sub">Everything your booth team needs, in one place. Choose a tab to get started.</p></div>
+    <div class="seg hide" id="adSeg" role="group" aria-label="Admin view"><button type="button" data-v="dash" aria-pressed="true">Dashboard</button><button type="button" data-v="analytics" aria-pressed="false">Analytics</button><button type="button" data-v="people" aria-pressed="false">People</button><button type="button" data-v="wall" aria-pressed="false">Pledge wall</button><button type="button" data-v="downloads" aria-pressed="false">Data downloads</button></div></div>
+  </header>
+  <div class="band" style="padding-top:8px"><div class="wrap" id="adBody"></div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--forest);color:#cbd8ce;font-size:14px;border-top:2px solid var(--o)}
+footer .wrap{display:flex;justify-content:flex-end;gap:12px 32px;flex-wrap:wrap}
+footer b{color:#fff;font:900 17px var(--disp);display:block;margin-bottom:4px}footer p{margin:0;max-width:60ch}
+footer a{color:#cbd8ce}
+dialog{border:2.5px solid var(--o);border-radius:18px;padding:0;max-width:min(440px,92vw);width:100%;background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 var(--o)}
+dialog::backdrop{background:rgba(19,33,26,.6)}
+dialog[open]{animation:pop .25s ease-out}
+.dlg{padding:22px}.dlg h2{font-size:26px;margin-bottom:6px}
+.dlg .acts2{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dlg .hk{display:flex;align-items:flex-end;gap:10px;margin:6px 0 4px}.dlg .hk svg.husky{width:76px;height:auto;flex:none}
+.lvup{text-align:center}.lvup svg.husky{width:140px;height:auto;margin:-6px auto 0;display:block}
+.lvup .star{width:96px;height:96px;font-size:40px;margin:0 auto}
+</style>
+<footer class="band" style="padding-block:18px">
+  <div class="wrap">
+    <p><a href="#account">Your account</a> · <a href="#admin">Team</a></p>
+  </div>
+</footer>
+
+<dialog id="authDlg" aria-labelledby="authH"><div class="dlg" id="authDlgBody"></div></dialog>
+<dialog id="cfmDlg" aria-labelledby="cfmH">
+  <form class="dlg" id="cfmForm"><h2 id="cfmH">Are you sure?</h2><p class="sub" id="cfmTxt"></p><div id="cfmExtra"></div><div class="acts2"><button type="button" class="btn w sm" id="cfmNo">Cancel</button><button type="submit" class="btn r sm" id="cfmYes">Yes</button></div></form>
+</dialog>
+<dialog id="lvDlg" aria-labelledby="lvH"><div class="dlg lvup"><div class="star" aria-hidden="true"><span id="lvBig">2</span></div><h2 id="lvH" style="margin-top:10px">Level up!</h2><p class="sub" style="margin:6px auto 0" id="lvMsg"></p><span id="lvHusky"></span><button type="button" class="btn g" id="lvOk" style="margin-top:8px">Let's go</button></div></dialog>
+<nav class="tabs" aria-label="Main">
+      <a href="#wrapped" data-r="wrapped"><svg aria-hidden="true"><use href="#t-wrap"/></svg>Wrapped</a>
+      <a href="#pledge" data-r="pledge"><svg aria-hidden="true"><use href="#t-pledge"/></svg>Pledge</a>
+      <a href="#log" data-r="log"><svg aria-hidden="true"><use href="#t-log"/></svg>Log</a>
+      <a href="#quests" data-r="quests"><svg aria-hidden="true"><use href="#t-quest"/></svg>Quests</a>
+      <a href="#friends" data-r="friends"><svg aria-hidden="true"><use href="#t-friends"/></svg>Friends</a>
+    </nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+"use strict";
+const CFG=window.BYO_CONFIG||{};
+const CLOUD=!!(CFG.supabaseUrl&&CFG.supabaseKey);
+const KEY='byo.game.v1',TKEY='byo.game.token';
+const $=id=>document.getElementById(id);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const f0=n=>Math.round(n).toLocaleString('en-SG');
+const f1=n=>n<10?(Math.round(n*10)/10).toString():f0(n);
+const money=n=>'S$'+(n<100&&n%1?n.toFixed(2):f0(n));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rid=()=>{try{return crypto.randomUUID().slice(0,8)}catch(e){return Math.random().toString(36).slice(2,10)}};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseYmd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const weekStart=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());return addDays(x,-((x.getDay()+6)%7))};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtD=d=>`${d.getDate()} ${MON[d.getMonth()]}`;
+
+/* ---------- Husky, the mascot (drawn in SVG so Husky can change expression) ---------- */
+function husky(mood='happy',hold='cup',cls='husky'){
+ const O='#2a1a0c',SK='#f6d79c';
+ const arm=(d)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="17" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${SK}" stroke-width="9" stroke-linecap="round"/>`;
+ const up=mood==='cheer';
+ const armL=up?'M50,146 C34,130 28,112 30,96':'M48,150 C38,156 32,158 28,154';
+ const armR=up?'M168,136 C184,120 190,104 186,90':'M168,132 C182,124 188,112 186,100';
+ const cup=`<g transform="translate(${up?14:8},${up?56:112}) rotate(${up?-12:-6})"><rect x="0" y="0" width="24" height="44" rx="5" fill="#efe1c2" stroke="${O}" stroke-width="5"/><rect x="-2" y="-6" width="28" height="9" rx="3" fill="#d8c49b" stroke="${O}" stroke-width="5"/><path d="M6,14 v18" stroke="#c7b083" stroke-width="3"/></g>`;
+ const box=`<g transform="translate(${up?162:160},${up?52:66}) rotate(${up?8:-8})"><rect x="0" y="8" width="40" height="22" rx="5" fill="#f4ecd8" stroke="${O}" stroke-width="5"/><rect x="-2" y="0" width="44" height="10" rx="4" fill="#7fc7b8" stroke="${O}" stroke-width="5"/></g>`;
+ let face;
+ if(mood==='worried')face=`<path d="M68,106 L90,100 M116,98 L138,104" stroke="${O}" stroke-width="5" stroke-linecap="round"/><ellipse cx="80" cy="122" rx="8" ry="10" fill="#2e1a10"/><ellipse cx="126" cy="118" rx="8" ry="10" fill="#2e1a10"/><circle cx="83" cy="118" r="2.6" fill="#fff"/><circle cx="129" cy="114" r="2.6" fill="#fff"/><ellipse cx="64" cy="142" rx="10" ry="6" fill="#f4a59d" opacity=".8"/><ellipse cx="144" cy="136" rx="10" ry="6" fill="#f4a59d" opacity=".8"/><path d="M92,148 Q98,141 104,147 Q110,153 116,145" fill="none" stroke="${O}" stroke-width="4.5" stroke-linecap="round"/><path d="M156,92 q6,10 0,14 q-6,-4 0,-14z" fill="#8fd3ff" stroke="${O}" stroke-width="3"/>`;
+ else if(mood==='sleepy')face=`<path d="M71,124 Q80,130 89,124 M117,120 Q126,126 135,120" fill="none" stroke="${O}" stroke-width="5" stroke-linecap="round"/><ellipse cx="64" cy="142" rx="10" ry="6" fill="#f4a59d" opacity=".8"/><ellipse cx="144" cy="136" rx="10" ry="6" fill="#f4a59d" opacity=".8"/><ellipse cx="104" cy="146" rx="6" ry="5" fill="#2e1a10"/><text x="146" y="86" font-family="Lilita One,Arial Black" font-size="26" fill="#fff" stroke="${O}" stroke-width="5" paint-order="stroke">z</text><text x="166" y="66" font-family="Lilita One,Arial Black" font-size="18" fill="#fff" stroke="${O}" stroke-width="4" paint-order="stroke">z</text>`;
+ else if(mood==='cheer')face=`<path d="M70,126 Q80,114 90,126 M116,122 Q126,110 136,122" fill="none" stroke="${O}" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="62" cy="142" rx="11" ry="6.5" fill="#f4a59d" opacity=".9"/><ellipse cx="146" cy="136" rx="11" ry="6.5" fill="#f4a59d" opacity=".9"/><path d="M88,134 Q104,131 120,130 Q118,160 104,160 Q90,158 88,134Z" fill="#2e1a10"/><path d="M94,150 Q104,143 114,148 Q110,159 103,159 Q96,157 94,150Z" fill="#f07b6b"/>`;
+ else face=`<ellipse cx="80" cy="122" rx="8.5" ry="10.5" fill="#2e1a10"/><ellipse cx="126" cy="118" rx="8.5" ry="10.5" fill="#2e1a10"/><circle cx="83" cy="117" r="3" fill="#fff"/><circle cx="129" cy="113" r="3" fill="#fff"/><ellipse cx="64" cy="142" rx="10" ry="6" fill="#f4a59d" opacity=".85"/><ellipse cx="144" cy="136" rx="10" ry="6" fill="#f4a59d" opacity=".85"/><path d="M92,136 Q104,134 116,133 Q114,154 103,154 Q93,152 92,136Z" fill="#2e1a10"/><path d="M96,146 Q104,141 112,145 Q108,153 102,153 Q97,151 96,146Z" fill="#f07b6b"/>`;
+ return`<svg class="${cls}" viewBox="0 0 210 230" aria-hidden="true">
+ <ellipse cx="82" cy="212" rx="17" ry="9" fill="${SK}" stroke="${O}" stroke-width="5"/><ellipse cx="126" cy="212" rx="17" ry="9" fill="${SK}" stroke="${O}" stroke-width="5"/>
+ ${arm(armR)}${hold==='box'||hold==='both'?box:''}
+ <path d="M88,14 C74,38 56,66 48,98 C36,112 24,124 14,136 C26,135 36,136 46,139 C40,178 64,208 104,210 C152,211 180,182 178,140 C176,98 148,66 126,46 C112,34 98,26 88,14Z" fill="url(#hk-g)" stroke="${O}" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M88,26 C86,60 82,90 80,112 M102,40 C104,70 106,96 106,118 M120,54 C128,82 134,110 136,132 M72,62 C66,84 62,104 60,120 M140,74 C150,96 156,116 158,132" stroke="#d6964a" stroke-width="2.6" fill="none" opacity=".5" stroke-linecap="round"/>
+ ${face}${arm(armL)}${hold==='cup'||hold==='both'?cup:''}
+ </svg>`;
+}
+
+let toastT;function toast(t,mood='happy',ms=2600){const el=$('toast');el.innerHTML=husky(mood,'none')+`<span>${esc(t)}</span>`;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms)}
+function burst(){if(RM)return;const cs=['#ffcf2e','#ff5242','#45d34f','#2ec9ff','#9b5cff'];for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.style.left=(Math.random()*100)+'vw';e.style.background=cs[i%5];e.style.animationDelay=(Math.random()*.35)+'s';e.style.borderRadius=i%3?'3px':'50%';document.body.appendChild(e);setTimeout(()=>e.remove(),2100)}}
+
+const BASE=[
+ {id:'cup',name:'Disposable cups',short:'Cups',unit:'cups',one:'cup',hint:'Coffee, tea, bubble tea',save:0.30,g:15,co2:60},
+ {id:'box',name:'Takeaway containers',short:'Containers',unit:'containers',one:'container',hint:'Tapau boxes and bowls',save:0.30,g:25,co2:80},
+ {id:'bag',name:'Plastic bags',short:'Bags',unit:'bags',one:'bag',hint:'Supermarket and shop bags',save:0.05,g:6,co2:15},
+ {id:'bottle',name:'Plastic bottles',short:'Bottles',unit:'bottles',one:'bottle',hint:'Bottled water you could refill',save:1.00,g:12,co2:80},
+ {id:'cutlery',name:'Plastic cutlery',short:'Cutlery',unit:'cutlery sets',one:'cutlery set',hint:'Spoon and fork sets',save:0.10,g:8,co2:20},
+ {id:'straw',name:'Straws',short:'Straws',unit:'straws',one:'straw',hint:'Plastic or paper',save:0,g:0.5,co2:1.5}
+];
+const PRESETS={'Student':{cup:7,box:5,bag:4,bottle:3,cutlery:5,straw:6},'Office worker':{cup:10,box:6,bag:3,bottle:2,cutlery:4,straw:5},'Light user':{cup:2,box:2,bag:2,bottle:1,cutlery:1,straw:1}};
+const ARCH={
+ cup:{name:'The Sip Collector',line:'Drinks follow you everywhere. A tumbler in your bag does most of the work for you.',swap:'a reusable tumbler'},
+ box:{name:'The Tapau Champion',line:'You love a good takeaway. Hand over your own container and the stall fills it the same.',swap:'a leak-proof food container'},
+ bag:{name:'The Bag Stasher',line:'There is a drawer of plastic bags at home, isn\'t there? A foldable tote fixes that.',swap:'a foldable tote'},
+ bottle:{name:'The Bottle Hopper',line:'You grab drinks on the go. A refillable bottle and the nearest water cooler have you covered.',swap:'a refillable bottle'},
+ cutlery:{name:'The Spoon Grabber',line:'Those little plastic spoons add up fast. Keep a cutlery set in your bag and you\'re set.',swap:'a pocket cutlery set'},
+ straw:{name:'The Straw Sipper',line:'Small item, daily habit. A metal or silicone straw is the easiest swap you\'ll ever make.',swap:'a reusable straw'}
+};
+const SUGG={
+ cup:n=>[`I'll bring my own tumbler for my drinks, ${n} times a week.`,'byo',n],
+ box:n=>[`I'll tapau in my own container ${n} times a week.`,'byo',n],
+ bag:n=>[`I'll carry a foldable tote and keep plastic bags to ${n} a week.`,'max',n],
+ bottle:n=>[`I'll refill my own bottle instead of buying water, ${n} times a week.`,'byo',n],
+ cutlery:n=>[`I'll keep my own cutlery in my bag and use it ${n} times a week.`,'byo',n],
+ straw:n=>[`I'll say no to straws, ${n} at most a week.`,'max',n]
+};
+const TIPS={
+ cup:['Keep your tumbler in your school or work bag, not at home.','Say "BYO cup" first when you order, before they reach for a cup.','Rinse it as soon as you finish so it\'s ready for tomorrow.'],
+ box:['Pack your container the night before, next to your keys.','Ask the stall to pack into your box. Most are happy to.','Eat in when you can. No box needed at all.'],
+ bag:['Fold a tote into the front pocket of your bag.','For one or two items, just carry them.','Keep a spare tote by the door at home.'],
+ bottle:['Refill at water coolers around campus.','Leave your bottle by your shoes so you can\'t forget it.','Pick a bottle you actually like using.'],
+ cutlery:['Keep a spoon and fork set in your pencil case.','Tick "no cutlery" on delivery apps.','A spare set in your locker covers forgetful days.'],
+ straw:['Ask for "no straw" when you order.','Keep a reusable straw with your tumbler.','Most drinks are fine without one.'],
+ any:['Pick one item to focus on first. The rest gets easier.','Pack your kit the night before.','Log each day so you can see what\'s slipping.']
+};
+const COLORS=[['#f3c969','Sand'],['#f7c3ae','Peach'],['#c6b6f0','Lilac'],['#a9dcb2','Mint'],['#a8c4ff','Sky']];
+const TYPOS={teh:'the',wil:'will',wll:'will',adn:'and',wiht:'with',taht:'that',thier:'their',recieve:'receive',reuseable:'reusable',resuable:'reusable',reusble:'reusable',resusable:'reusable',reuasble:'reusable',reusabel:'reusable',bottel:'bottle',botle:'bottle',bootle:'bottle',contianer:'container',containor:'container',continer:'container',conatiner:'container',tumbeler:'tumbler',tumblr:'tumbler',tumber:'tumbler',cuttlery:'cutlery',cutlary:'cutlery',cutelry:'cutlery',plasic:'plastic',plastik:'plastic',palstic:'plastic',enviroment:'environment',enviornment:'environment',evry:'every',evey:'every',alwasy:'always',allways:'always',definately:'definitely',becuase:'because',becasue:'because',wek:'week',weke:'week',wekk:'week',dya:'day',dyas:'days',tiems:'times',tmes:'times',brign:'bring',birng:'bring',brng:'bring',carrry:'carry',cary:'carry',reduse:'reduce',sustainible:'sustainable',sustainabel:'sustainable',insted:'instead',instaed:'instead',coffe:'coffee',cofee:'coffee',drnk:'drink',stawr:'straw',srtaw:'straw',starw:'straw',dont:"don't",cant:"can't",im:"I'm",ive:"I've",i:'I',untill:'until',tommorow:'tomorrow',tomorow:'tomorrow',myslef:'myself',mysefl:'myself',bubbletea:'bubble tea',takeway:'takeaway',takaway:'takeaway',disposible:'disposable',disposeable:'disposable',singel:'single',plege:'pledge',pldge:'pledge',promies:'promise',promsie:'promise'};
+const LEVELS=[[0,'Seedling'],[60,'Sprout'],[160,'Sapling'],[300,'Young tree'],[480,'Tree'],[700,'Grove'],[1000,'Forest']];
+
+/* ---------- state ---------- */
+function defA(){const a={};BASE.forEach(i=>a[i.id]={save:i.save,g:i.g,co2:i.co2});return a}
+function blank(){return{v:1,user:'',age:null,nick:'',w:{c:{cup:0,box:0,bag:0,bottle:0,cutlery:0,straw:0},rate:80,kit:35,a:defA(),custom:[],p:'Student',done:false},mode:'daily',freq:'week',logs:{},wlogs:{},pledges:[],friends:[],seen:[],lvSeen:1,leveled:false,savedAt:0}}
+function sane(s){return s&&s.v===1&&s.w&&s.w.c&&s.w.a&&Array.isArray(s.pledges)&&s.logs&&s.wlogs&&Array.isArray(s.friends)}
+function fixup(s){const b=blank();const o={...b,...s};o.w={...b.w,...s.w};BASE.forEach(i=>{o.w.a[i.id]={save:i.save,g:i.g,co2:i.co2}});o.seen=o.seen||[];return o}
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let S;try{S=JSON.parse(ls.get(KEY))}catch(e){}
+S=sane(S)?fixup(S):blank();
+let TOKEN=ls.get(TKEY);
+let quiet=true;
+const name=()=>S.user||S.nick||'';
+const loggedIn=()=>!!(S.user&&TOKEN);
+function persist(){ls.set(KEY,JSON.stringify(S))}
+function save(){S.savedAt=Date.now();persist();paintHud(!quiet);queueSync()}
+
+/* ---------- server ---------- */
+async function rpc(fn,args){
+ const h={'Content-Type':'application/json',apikey:CFG.supabaseKey};
+ if(/^eyJ/.test(CFG.supabaseKey))h.Authorization='Bearer '+CFG.supabaseKey;
+ const r=await fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Error '+r.status));
+ return j;
+}
+let syncT=null,syncing=false,again=false;
+function queueSync(){if(!CLOUD||!loggedIn())return;clearTimeout(syncT);syncT=setTimeout(doSync,1000)}
+async function doSync(){
+ if(syncing){again=true;return}syncing=true;
+ try{await rpc('byo_save',{p_token:TOKEN,p_data:S,p_stats:statsFor()})}
+ catch(e){if(/session expired/i.test(e.message)){expire()}}
+ syncing=false;if(again){again=false;queueSync()}
+}
+addEventListener('online',queueSync);
+function expire(){TOKEN=null;ls.set(TKEY,null);paintAcct();toast('Please log in again','worried',3200)}
+
+/* ---------- maths ---------- */
+const items=()=>BASE.concat(S.w.custom.map(c=>({id:c.id,name:c.name,short:c.name,unit:c.name.toLowerCase(),one:c.name.toLowerCase(),hint:'Your own item',custom:true})));
+const itemById=id=>items().find(i=>i.id===id);
+const isBase=id=>BASE.some(b=>b.id===id);
+function unitOf(id,n){if(id==='any')return n===1?'single-use item':'single-use items';const i=itemById(id);return i?(n===1?i.one:i.unit):'items'}
+function calc(){
+ const w=S.w,r=w.rate/100;
+ const rows=items().map(it=>{const n=+w.c[it.id]||0,a=w.a[it.id]||{save:0,g:0,co2:0},yr=n*52,av=yr*r;return{id:it.id,name:it.name,short:it.short,w:n,yr,av,cash:av*a.save,kg:av*a.g/1000,co2:av*a.co2/1000}});
+ const sum=k=>rows.reduce((t,x)=>t+x[k],0);const weekly=sum('w'),savings=sum('cash'),co2=sum('co2'),ws=savings/52;
+ return{rows,weekly,yearly:weekly*52,avoided:sum('av'),savings,kg:sum('kg'),co2,km:co2/0.17,payback:ws>0?w.kit/ws:Infinity,ranked:rows.filter(x=>x.w>0).sort((a,b)=>b.yr-a.yr)};
+}
+function arch(t){if(!t)return{name:'The Fresh Start',line:'Key in a few items to find your BYO personality.',swap:'one reusable'};return ARCH[t.id]||{name:'The Habit Hacker',line:`${esc(t.name)} is your biggest single-use habit. Find a reusable swap for it and you've done the hardest part.`,swap:`a reusable swap for ${esc(t.name.toLowerCase())}`}}
+const tot=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+function sumRange(start,end,X=S){
+ const r={u:{},b:{},U:0,B:0,n:0,days:0};
+ const addE=e=>{r.n++;for(const k in e.u){r.u[k]=(r.u[k]||0)+e.u[k];r.U+=e.u[k]}for(const k in e.b){r.b[k]=(r.b[k]||0)+e.b[k];r.B+=e.b[k]}};
+ for(const k in X.logs){const d=parseYmd(k);if(d>=start&&d<end){addE(X.logs[k]);r.days++}}
+ for(const k in X.wlogs){const d=parseYmd(k);if(d>=start&&d<end){addE(X.wlogs[k]);r.days+=7}}
+ return r;
+}
+function periodOf(per,d){if(per==='week'){const s=weekStart(d);return{key:'W'+ymd(s),start:s,end:addDays(s,7),per}}const s=new Date(d.getFullYear(),d.getMonth(),1);return{key:'M'+ymd(s),start:s,end:new Date(d.getFullYear(),d.getMonth()+1,1),per}}
+const nextP=q=>periodOf(q.per,q.end),prevP=q=>periodOf(q.per,addDays(q.start,-1));
+const pLabel=q=>q.per==='week'?`week of ${fmtD(q.start)}`:`${MONL[q.start.getMonth()]} ${q.start.getFullYear()}`;
+function pledgePeriods(p,now=new Date()){const out=[];let q=periodOf(p.per,parseYmd(p.start));while(q.start<=now&&out.length<400){out.push(q);q=nextP(q)}return out}
+function evalP(p,q,now=new Date(),X=S){
+ const r=sumRange(q.start,q.end,X),it=p.item;
+ const val=p.kind==='byo'?(it==='any'?r.B:(r.b[it]||0)):(it==='any'?r.U:(r.u[it]||0));
+ const target=(p.targets&&p.targets[q.key]!=null)?p.targets[q.key]:p.target;
+ const done=now>=q.end,frac=done?1:clamp((now-q.start)/(q.end-q.start),0,1),logged=r.n>0;let s;
+ if(p.kind==='byo'){if(val>=target)s='met';else if(!logged)s='none';else if(done)s='missed';else{const exp=Math.max(0,target*frac-1);s=val>=exp?'on':val>=exp*.5?'close':'off'}}
+ else{if(!logged)s='none';else if(val>target)s=done?'missed':'off';else if(done)s='met';else s=(val>0&&val>=target)||val>target*frac+1?'close':'on'}
+ return{val,target,s,done,frac,logged,left:Math.max(0,Math.ceil((q.end-now)/864e5))};
+}
+function pledgeState(p,now=new Date(),X=S){
+ const ps=pledgePeriods(p,now),cur=ps[ps.length-1],idx=ps.length-1,finished=idx>=p.len;
+ const completed=ps.slice(0,Math.min(idx,p.len)).map(q=>({q,e:evalP(p,q,now,X)}));
+ const curE=!finished&&cur?evalP(p,cur,now,X):null;
+ let pending=null;if(!finished&&completed.length){const last=completed[completed.length-1];if(!(p.reviews||{})[last.q.key])pending=last}
+ let streak=0;for(let i=completed.length-1;i>=0&&completed[i].e.s==='met';i--)streak++;
+ return{ps,cur,idx,finished,completed,curE,pending,streak,metCount:completed.filter(c=>c.e.s==='met').length};
+}
+const STM={met:['good','s-check','Goal met'],on:['good','s-check','On track'],close:['warn','s-warn','A bit behind'],off:['bad','s-x','Off track'],missed:['bad','s-x','Missed'],none:['none','s-dot','No logs yet']};
+function stMeta(s,kind){const m=[...STM[s]];if(kind==='max'){if(s==='close')m[2]='Close to your limit';if(s==='off')m[2]='Over your limit'}return m}
+const pillHTML=(s,kind,label)=>{const[c,ic,t]=stMeta(s,kind);return`<span class="pill s-${c}"><svg aria-hidden="true"><use href="#${ic}"/></svg>${label||t}</span>`};
+function dayStreak(X=S){let n=0,d=today0();const has=x=>{const e=X.logs[ymd(x)];return e&&tot(e.b)>0};if(!has(d))d=addDays(d,-1);while(has(d)&&n<400){n++;d=addDays(d,-1)}return n}
+function bestStreak(X=S){const ks=Object.keys(X.logs).filter(k=>tot(X.logs[k].b)>0).sort();let best=0,run=0,prev=null;ks.forEach(k=>{run=prev&&ymd(addDays(prev,1))===k?run+1:1;best=Math.max(best,run);prev=parseYmd(k)});return best}
+const allTime=(X=S)=>sumRange(new Date(2000,0,1),new Date(2100,0,1),X);
+
+/* ---------- quests, XP, levels ---------- */
+const QUESTS=[
+ {id:'wrap',t:'Unwrap your year',d:'Play your BYO Wrapped to the last card.',xp:50,go:'wrapped',ok:X=>X.w.done},
+ {id:'account',t:'Create your account',d:'Pick a username and password so your progress is saved.',xp:30,go:'account',ok:X=>!!X.user},
+ {id:'pledge',t:'Pin your pledge',d:'Write one BYO habit and make it trackable.',xp:50,go:'pledge',ok:X=>X.pledges.length>0},
+ {id:'log1',t:'Log your first day',d:'Note what you brought and what you used.',xp:25,go:'log',ok:X=>Object.keys(X.logs).length+Object.keys(X.wlogs).length>0},
+ {id:'zero',t:'Zero single-use day',d:'Log a day where you brought your own and used nothing disposable.',xp:30,go:'log',ok:X=>Object.values(X.logs).some(e=>tot(e.b)>0&&tot(e.u)===0)},
+ {id:'friend',t:'Add a friend',d:'Add a friend by their username.',xp:30,go:'friends',ok:X=>X.friends.length>0},
+ {id:'log3',t:'Log 3 days in one week',d:'Or log one full week in weekly mode.',xp:40,go:'log',ok:X=>{if(Object.keys(X.wlogs).length)return true;const c={};Object.keys(X.logs).forEach(k=>{const w=ymd(weekStart(parseYmd(k)));c[w]=(c[w]||0)+1});return Object.values(c).some(n=>n>=3)}},
+ {id:'streak3',t:'3-day BYO streak',d:'Bring your own at least once a day, 3 days running.',xp:50,go:'log',ok:X=>bestStreak(X)>=3},
+ {id:'week',t:'Clear a week of your pledge',d:'Meet your goal for a full week or month.',xp:100,go:'quests',ok:X=>X.pledges.some(p=>pledgeState(p,new Date(),X).completed.some(c=>c.e.s==='met'))},
+ {id:'levelup',t:'Level up your pledge',d:'After a good week, take on a harder goal.',xp:60,go:'quests',ok:X=>X.leveled},
+ {id:'streak7',t:'7-day BYO streak',d:'A full week of bringing your own, every day.',xp:120,go:'log',ok:X=>bestStreak(X)>=7}
+];
+function progress(X=S){
+ const done=QUESTS.filter(q=>q.ok(X)),B=allTime(X).B,xp=done.reduce((t,q)=>t+q.xp,0)+B*2;
+ let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i});
+ const cur=LEVELS[li][0],nxt=LEVELS[li+1]?LEVELS[li+1][0]:null;
+ return{done,doneIds:new Set(done.map(q=>q.id)),xp,lv:li+1,lvName:LEVELS[li][1],pct:nxt?(xp-cur)/(nxt-cur):1,toNext:nxt?nxt-xp:0,nxt,next:QUESTS.find(q=>!q.ok(X)),B};
+}
+function statsFor(X=S){
+ const now=new Date(),w=periodOf('week',now),r=sumRange(w.start,w.end,X),P=progress(X);let on=0,act=0;
+ X.pledges.filter(p=>!p.archived).forEach(p=>{const st=pledgeState(p,now,X);if(st.curE){act++;if(st.curE.s==='met'||st.curE.s==='on')on++}});
+ const keys=Object.keys(X.logs).concat(Object.keys(X.wlogs)).sort();
+ const c=(()=>{const s0=S;S=X;const v=calc();S=s0;return v})();
+ return{weekByo:r.B,weekUse:r.U,weekRate:r.B+r.U?Math.round(r.B/(r.B+r.U)*100):null,weekDays:r.days,goalsOn:on,goalsActive:act,pledges:X.pledges.length,lastLog:keys[keys.length-1]||null,wrapped:!!X.w.done,baseWeekly:c.weekly,xp:P.xp,lv:P.lv,streak:dayStreak(X),allByo:P.B};
+}
+function paintHud(celebrate){
+ const P=progress();
+ $('lvN').textContent=P.lv;$('lvName').textContent=P.lvName;$('lvSub').textContent=`Level ${P.lv}`;
+ $('xpFill').style.width=(P.pct*100).toFixed(1)+'%';$('xpBar').setAttribute('aria-valuenow',Math.round(P.pct*100));
+ $('xpIn').textContent=P.nxt?`${P.xp} / ${P.nxt} XP`:`${P.xp} XP`;
+ $('xpTxt').textContent=P.toNext?`${P.toNext} XP to level ${P.lv+1}`:'Max level. Legend.';
+ if(P.next){$('nextQt').textContent=`${P.next.t} · +${P.next.xp} XP`;$('nextQ').href='#'+P.next.go}else{$('nextQt').textContent='All quests done! Keep logging for XP';$('nextQ').href='#log'}
+ const fresh=P.done.filter(q=>!S.seen.includes(q.id));
+ if(fresh.length){S.seen.push(...fresh.map(q=>q.id));persist();if(celebrate){burst();toast(`Quest complete: ${fresh[0].t} +${fresh[0].xp} XP`,'cheer',3000)}}
+ if(P.lv>S.lvSeen){S.lvSeen=P.lv;persist();if(celebrate)setTimeout(()=>levelUp(P),fresh.length?900:0)}
+}
+function levelUp(P){$('lvBig').textContent=P.lv;$('lvMsg').textContent=`You're now a ${P.lvName}. Husky is proud of you!`;$('lvHusky').innerHTML=husky('cheer','both');openDlg($('lvDlg'));burst()}
+$('lvOk').addEventListener('click',()=>$('lvDlg').close());
+
+/* ---------- router ---------- */
+const PAGES=['wrapped','pledge','log','quests','friends','account','admin'];
+function route(){const h=location.hash.slice(1);return PAGES.includes(h)?h:'wrapped'}
+function show(){
+ const r=route();
+ $$('[data-page]').forEach(s=>s.classList.toggle('hide',s.dataset.page!==r));
+ $$('[data-r]').forEach(a=>a.dataset.r===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ ({wrapped:()=>{},pledge:renderPledge,log:renderLog,quests:renderCheckin,friends:renderFriends,account:renderAccount,admin:renderAdmin})[r]();
+ scrollTo({top:0,behavior:'auto'});
+}
+addEventListener('hashchange',show);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$(b.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+/* ---------- dialogs ---------- */
+function openDlg(d){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+let cfmNext=null;
+function confirmBox(title,txt,yes,next,extra=''){$('cfmH').textContent=title;$('cfmTxt').textContent=txt;$('cfmYes').textContent=yes;$('cfmExtra').innerHTML=extra;cfmNext=next;openDlg($('cfmDlg'))}
+$('cfmForm').addEventListener('submit',e=>{e.preventDefault();const n=cfmNext;cfmNext=null;const keep=n&&n()===false;if(!keep)$('cfmDlg').close()});
+$('cfmNo').addEventListener('click',()=>{cfmNext=null;$('cfmDlg').close()});
+
+/* ---------- accounts ---------- */
+const UNAME=/^[A-Za-z0-9_]{3,16}$/;
+function authForm(mode,why){
+ return`${why?`<div class="hk">${husky('happy','cup')}<span class="bub">${esc(why)}</span></div>`:''}
+ ${CLOUD?'':'<p class="demo">Demo mode: the team hasn\'t connected the database yet, so this account only lives on this phone.</p>'}
+ <div class="seg" role="group" aria-label="Sign up or log in"><button type="button" data-am="signup" aria-pressed="${mode==='signup'}">Create account</button><button type="button" data-am="login" aria-pressed="${mode==='login'}">Log in</button></div>
+ <form class="authf" data-mode="${mode}" novalidate>
+  <div class="field"><label class="lbl" for="aU-${mode}">Username</label><input class="txt" id="aU-${mode}" name="u" maxlength="16" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="3-16 letters, numbers or _" value="${mode==='signup'?esc((S.nick||'').replace(/[^A-Za-z0-9_]/g,'').slice(0,16)):''}"></div>
+  <div class="field"><label class="lbl" for="aP-${mode}">Password</label><div class="pw"><input class="txt" id="aP-${mode}" name="p" type="password" maxlength="72" autocomplete="${mode==='signup'?'new-password':'current-password'}" placeholder="${mode==='signup'?'At least 6 characters':''}"><button type="button" data-show aria-label="Show password"><svg aria-hidden="true"><use href="#eye"/></svg></button></div></div>
+  ${mode==='signup'?`<div class="field"><label class="lbl" for="aA">Age</label><input class="txt" id="aA" name="a" type="number" min="5" max="99" inputmode="numeric" style="max-width:8em" value="${S.age||''}"></div><p class="note" style="margin:0 0 6px">No email needed, so remember your password. Forgot it? Ask the team at the BYO booth to reset it.</p>`:''}
+  <p class="err" role="alert"></p>
+  <button class="btn g" type="submit" style="width:100%;margin-top:6px">${mode==='signup'?'Create account':'Log in'}</button>
+ </form>`;
+}
+function wireAuth(root,why,done){
+ root.onclick=e=>{const m=e.target.closest('[data-am]');if(m){root.innerHTML=authForm(m.dataset.am,why);return}
+  const sh=e.target.closest('[data-show]');if(sh){const i=sh.previousElementSibling;i.type=i.type==='password'?'text':'password';sh.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password')}};
+ root.onsubmit=async e=>{e.preventDefault();const f=e.target.closest('form.authf');if(!f)return;const mode=f.dataset.mode,err=f.querySelector('.err'),btn=f.querySelector('[type=submit]');
+  const u=f.u.value.trim(),p=f.p.value,a=mode==='signup'?parseInt(f.a.value,10):null;err.textContent='';
+  if(!UNAME.test(u)){err.textContent='Username: 3 to 16 letters, numbers or _';return}
+  if(p.length<6){err.textContent='Password needs at least 6 characters';return}
+  if(mode==='signup'&&!(a>=5&&a<=99)){err.textContent='Key in an age between 5 and 99';return}
+  btn.disabled=true;btn.textContent='One sec…';
+  try{
+   if(!CLOUD){S.user=u;if(a)S.age=a;TOKEN='demo';ls.set(TKEY,TOKEN);save()}
+   else if(mode==='signup'){S.user=u;S.age=a;const j=await rpc('byo_signup',{p_username:u,p_password:p,p_age:a,p_data:{...S,savedAt:Date.now()},p_stats:statsFor()});TOKEN=j.token;S.user=j.username;ls.set(TKEY,TOKEN);save()}
+   else{const j=await rpc('byo_login',{p_username:u,p_password:p});if(j&&j.error)throw new Error(j.error);
+    TOKEN=j.token;ls.set(TKEY,TOKEN);const d=j.data;
+    if(sane(d))S=fixup(d);else{S.pledges=S.pledges||[]}
+    S.user=j.username;S.age=j.age;persist();fillW();renderStory(false);paintHud(false);}
+   paintAcct();toast(mode==='signup'?`Welcome, ${S.user}!`:`Welcome back, ${S.user}!`,'cheer');done&&done();
+  }catch(x){if(mode==='signup'){S.user='';}err.textContent=/taken/.test(x.message)?'That username is taken. Try another one.':/wrong username/.test(x.message)?'Wrong username or password.':/too many/.test(x.message)?'Too many tries. Wait 15 minutes, or ask the booth team.':/Failed to fetch|NetworkError/.test(x.message)?'No connection. Check your internet and try again.':x.message;btn.disabled=false;btn.textContent=mode==='signup'?'Create account':'Log in'}
+ };
+}
+let authNext=null;
+function needAccount(why,next){
+ if(S.user&&(TOKEN||!CLOUD)){next&&next();return}
+ authNext=next;const b=$('authDlgBody');
+ b.innerHTML=`<h2 id="authH">Save your progress</h2>`+`<div id="authInner">${authForm('signup',why)}</div><div class="acts2"><button type="button" class="btn w sm" id="authClose">Not now</button></div>`;
+ wireAuth($('authInner'),why,()=>{$('authDlg').close();const n=authNext;authNext=null;n&&n();show()});
+ $('authClose').onclick=()=>{authNext=null;$('authDlg').close()};
+ openDlg($('authDlg'));
+}
+function paintAcct(){
+ const a=$('acct');
+ a.innerHTML=S.user?`${husky('happy','none')}<span>${esc(S.user)}</span>`:`${husky('happy','none')}<span>Log in</span>`;
+ $('nickWrap').classList.toggle('hide',!!S.user);
+}
+function renderAccount(){
+ $('acHusky').innerHTML=husky(S.user?'happy':'cheer','cup');
+ const b=$('acBody');
+ if(!S.user||(CLOUD&&!TOKEN)){$('acTitle').textContent='Join the game';b.innerHTML=`<div class="ac-grid"><div class="panel" id="acAuth">${authForm(S.user?'login':'signup','')}</div><div class="panel"><h3>Why make an account?</h3><ul class="tips" style="font-size:16px"><li>Your Wrapped, pledges, logs and XP are saved online.</li><li>Log in on any phone and pick up where you left off.</li><li>Add friends by username and climb the leaderboard.</li></ul><p class="note">Just a username, password and your age. No email or phone number.</p></div></div>`;wireAuth($('acAuth'),'',()=>show());return}
+ $('acTitle').textContent=`Hi, ${S.user}`;
+ b.innerHTML=`${CLOUD?'':'<p class="demo">Demo mode: your account only lives on this phone until the team connects the database.</p>'}<div class="ac-grid">
+ <div class="panel"><h3>Profile</h3><p class="sub">Username: <b >${esc(S.user)}</b></p>
+  <form id="ageForm" style="display:flex;gap:10px;align-items:end;margin-top:12px;flex-wrap:wrap"><div><label class="lbl" for="meAge">Age</label><input class="txt" id="meAge" type="number" min="5" max="99" inputmode="numeric" value="${S.age||''}" style="width:7em"></div><button class="btn b sm" type="submit">Save</button></form>
+  <div style="margin-top:18px"><span class="lbl">Check in every</span><div class="seg" id="meFreq"><button type="button" data-v="week" aria-pressed="${S.freq==='week'}">Week</button><button type="button" data-v="month" aria-pressed="${S.freq==='month'}">Month</button></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn w sm" id="logout">Log out</button></div>
+  <p class="note">Sharing a phone at the booth? Log out when you're done so the next person starts fresh.</p></div>
+ ${CLOUD?`<div class="panel"><h3>Change password</h3><form id="pwForm" style="margin-top:12px"><div class="field"><label class="lbl" for="pwOld">Current password</label><input class="txt" id="pwOld" type="password" autocomplete="current-password"></div><div class="field"><label class="lbl" for="pwNew">New password</label><input class="txt" id="pwNew" type="password" autocomplete="new-password" placeholder="At least 6 characters"></div><p class="err" id="pwErr"></p><button class="btn b sm" type="submit">Change password</button></form>
+  <div style="margin-top:24px;padding-top:16px;border-top:3px dashed rgba(255,255,255,.25)"><h3>Delete account</h3><p class="note">Removes your account, pledges and logs for good.</p><button class="btn r sm" id="delAcct" style="margin-top:10px">Delete my account</button></div></div>`:''}
+ </div>`;
+ $('ageForm').onsubmit=e=>{e.preventDefault();const a=parseInt($('meAge').value,10);if(!(a>=5&&a<=99)){toast('Age between 5 and 99','worried');return}S.age=a;save();toast('Saved')};
+ $('meFreq').onclick=e=>{const x=e.target.closest('[data-v]');if(x){S.freq=x.dataset.v;save();renderAccount()}};
+ $('logout').onclick=()=>confirmBox('Log out?','Your progress is saved to your account. This phone will be cleared for the next person.','Log out',()=>{logout()});
+ const pf=$('pwForm');if(pf)pf.onsubmit=async e=>{e.preventDefault();$('pwErr').textContent='';const o=$('pwOld').value,n=$('pwNew').value;if(n.length<6){$('pwErr').textContent='New password needs at least 6 characters';return}
+  try{await rpc('byo_change_password',{p_token:TOKEN,p_old:o,p_new:n});$('pwOld').value='';$('pwNew').value='';toast('Password changed')}catch(x){$('pwErr').textContent=/wrong/.test(x.message)?'Current password is wrong.':/expired/.test(x.message)?'Please log in again.':x.message}};
+ const da=$('delAcct');if(da)da.onclick=()=>confirmBox('Delete your account?','This removes your account, pledges, logs and XP for good. Type your password to confirm.','Delete',()=>{const pw=$('delPw').value;rpc('byo_delete_account',{p_token:TOKEN,p_password:pw}).then(()=>{$('cfmDlg').close();TOKEN=null;ls.set(TKEY,null);S=blank();persist();fillW();cur=0;renderStory(false);paintHud(false);paintAcct();location.hash='#wrapped';toast('Account deleted')}).catch(x=>{$('cfmTxt').textContent=/wrong/.test(x.message)?'That password is wrong. Try again.':x.message});return false},`<input class="txt" id="delPw" type="password" autocomplete="current-password" placeholder="Your password" style="margin-top:10px">`);
+}
+async function logout(){if(CLOUD&&TOKEN){try{await doSync();await rpc('byo_logout',{p_token:TOKEN})}catch(e){}}TOKEN=null;ls.set(TKEY,null);S=blank();persist();fillW();cur=0;renderStory(false);paintHud(false);paintAcct();location.hash='#wrapped';toast('Logged out. See you soon!')}
+
+/* ================= WRAPPED ================= */
+const rowsEl=$('rows');
+const icon=(id,cls='',style='')=>`<svg class="${cls}" style="${style}" aria-hidden="true"><use href="#i-${id==='any'?'any':isBase(id)?id:'other'}"/></svg>`;
+function renderRows(){rowsEl.innerHTML=items().map(it=>`<div class="irow"><span class="icb">${icon(it.id,'ic')}</span><div class="nm"><b>${esc(it.name)}</b><small>${esc(it.hint)}</small>${it.custom?`<button type="button" class="rm" data-rm="${it.id}">Remove</button>`:''}</div><div class="step"><button type="button" data-id="${it.id}" data-d="-1" aria-label="Fewer ${esc(it.name.toLowerCase())}">−</button><input type="number" id="n-${it.id}" data-id="${it.id}" min="0" max="99" inputmode="numeric" value="${+S.w.c[it.id]||0}" aria-label="${esc(it.name)} per week"><button type="button" data-id="${it.id}" data-d="1" aria-label="More ${esc(it.name.toLowerCase())}">+</button></div></div>`).join('')}
+function renderAsm(){}
+function markPreset(){}
+function fillW(){renderRows();renderAsm();markPreset();$('rate').value=S.w.rate;$('rateOut').textContent=S.w.rate+'% of the time';$('wNick').value=S.nick||''}
+function wChanged(){markPreset();save();renderStory(false)}
+rowsEl.addEventListener('click',e=>{const rm=e.target.closest('[data-rm]');if(rm){const id=rm.dataset.rm;S.w.custom=S.w.custom.filter(c=>c.id!==id);delete S.w.c[id];delete S.w.a[id];renderRows();renderAsm();wChanged();return}
+ const b=e.target.closest('button[data-d]');if(!b)return;const id=b.dataset.id;S.w.c[id]=clamp((+S.w.c[id]||0)+ +b.dataset.d,0,99);$('n-'+id).value=S.w.c[id];wChanged()});
+rowsEl.addEventListener('input',e=>{const t=e.target;if(!t.dataset.id)return;S.w.c[t.dataset.id]=clamp(parseInt(t.value,10)||0,0,99);wChanged()});
+rowsEl.addEventListener('change',e=>{const t=e.target;if(t.dataset.id&&t.tagName==='INPUT')t.value=S.w.c[t.dataset.id]});
+$('rate').addEventListener('input',e=>{S.w.rate=+e.target.value;$('rateOut').textContent=S.w.rate+'% of the time';wChanged()});
+$('wNick').addEventListener('input',e=>{S.nick=e.target.value.trim().slice(0,20);wChanged()});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const nm=$('addName').value.trim();if(!nm){$('addName').focus();return}
+ const id='c'+Date.now().toString(36);S.w.custom.push({id,name:nm});S.w.c[id]=clamp(parseInt($('addN').value,10)||1,0,99);S.w.a[id]={save:0.2,g:10,co2:30};$('addName').value='';$('addN').value='';renderRows();renderAsm();wChanged()});
+const big=(v,u='')=>`<h2 class="big${v.length>5?' long':''}">${v}${u?`<small>${u}</small>`:''}</h2>`;
+const nmP=()=>name()?esc(name())+', ':'';
+function confetti(d){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pool=[];d.ranked.forEach(x=>{for(let i=0;i<Math.max(1,Math.round(x.w));i++)pool.push(x.id)});let out='';
+ for(let i=0;i<24;i++){const id=pool[Math.floor(rnd()*pool.length)],sz=7+rnd()*9;out+=icon(id,'',`left:${(rnd()*88).toFixed(1)}%;top:${(rnd()*80).toFixed(1)}%;width:${sz.toFixed(1)}cqw;height:${sz.toFixed(1)}cqw;transform:rotate(${Math.round(rnd()*70-35)}deg);opacity:${(.55+rnd()*.45).toFixed(2)}`)}return out}
+const CARDS=[
+ {bg:'#1f3a2a',ink:'#f5eee4',html:d=>`<p class="k">${nmP()}${name()?'your':'Your'} year in single-use</p>${big(f0(d.yearly))}<p class="lead">single-use items at your current pace. That's ${f0(d.weekly)} a week, every week of the year.</p><div class="confetti">${confetti(d)}</div><span class="tap">Tap to continue</span>`},
+ {bg:'#e4694f',ink:'#1f0c06',html:d=>{const t=d.ranked[0],pct=t.yr/d.yearly*100;return`<p class="k">Your top single-use habit</p><div class="hero2">${icon(t.id,'hic')}<div><h2 class="mid">${esc(t.name)}</h2><p class="lead">${f0(t.yr)} a year, ${f0(pct)}% of your total</p></div></div><ol class="rank">${d.ranked.slice(1,5).map((x,i)=>`<li><span class="n">${i+2}</span><span>${esc(x.name)}</span><b>${f0(x.yr)}</b></li>`).join('')}</ol>`}},
+ {bg:'#f3c969',ink:'#2a1f00',html:d=>{const per=[1,2,5,10,20,50,100,200,500].find(p=>d.avoided/p<=80)||1000;const marks=d.ranked.map(x=>icon(x.id).repeat(Math.round(x.av/per))).join('');
+  return`<p class="k">Bring your own ${S.w.rate}% of the time and</p>${big(f1(d.kg),'kg')}<p class="lead">of waste stays out of the bin each year. About ${f1(d.kg/1.5)} durians' worth.</p><div class="grid">${marks}</div><p class="key">Each icon is ${per} item${per>1?'s':''} you didn't throw away</p>`}},
+ {bg:'#b9a7e6',ink:'#1d1433',html:d=>{const rows=d.ranked.slice().sort((a,b)=>b.cash-a.cash).slice(0,7),max=Math.max(...rows.map(x=>x.cash),0);
+  return`<p class="k">Money back in your pocket</p>${big(money(d.savings))}<p class="lead">saved over a year. That's ${money(d.savings/52)} a week just for bringing your own.</p><div class="bars2">${rows.map(x=>`<div class="br"><span>${esc(x.short)}</span><span class="bt"><i style="width:${max?(x.cash/max*100).toFixed(1):0}%"></i></span><b>${money(x.cash)}</b></div>`).join('')}</div>`}},
+ {bg:'#4c58a6',ink:'#ffffff',html:d=>{const trips=d.km/50,unit=Math.max(1,Math.ceil(trips/20)),n=trips/unit;let segs='';for(let i=0;i<Math.ceil(n-.1);i++)segs+=`<span class="sg"><i style="width:${(Math.min(1,n-i)*100).toFixed(0)}%"></i></span>`;
+  return`<p class="k">Carbon you skip</p>${big(f1(d.co2),'kg CO₂e')}<p class="lead">avoided each year. Like not driving ${f0(d.km)} km in a petrol car, or ${f1(trips)} trips across Singapore.</p><div class="road">${segs}</div><p class="key">Each bar is ${unit>1?unit+' trips':'one trip'} from Tuas to Changi, about 50 km</p>`}},
+ {bg:'#ff8a2a',ink:'#2a1203',html:d=>{const A=arch(d.ranked[0]);
+  return`<p class="k">${name()?esc(name())+', your':'Your'} BYO personality</p><h2 class="mid">${A.name}</h2><p class="lead">${A.line}</p><div class="sum"><div><b>${money(d.savings)}</b><span>saved a year</span></div><div><b>${f1(d.kg)} kg</b><span>less waste</span></div><div><b>${f1(d.co2)} kg</b><span>CO₂e avoided</span></div></div><div class="endrow">${husky('cheer','cup')}<div class="acts"><button type="button" data-act="pledge">Make my pledge</button><button type="button" data-act="replay">Replay</button></div></div>`}}
+];
+const N=CARDS.length;let cur=0,playing=false;
+const phone=$('phone'),scard=$('scard'),barsEl=$('bars');barsEl.innerHTML='<span><i></i></span>'.repeat(N);
+function setBars(){[...barsEl.children].forEach((s,i)=>{const b=s.firstChild;if(i===cur&&playing){b.className='';void b.offsetWidth;b.className='run'}else b.className=i<=cur?'done':''})}
+function markWrapped(){if(calc().weekly>0&&!S.w.done){S.w.done=true;save()}}
+function renderPersonality(d){
+ const result=$('personalityResult'), types=$('personalityTypes');
+ if(!d.ranked.length){result.innerHTML='<p class="sub">Add your weekly items to discover your type.</p>';}
+ else {
+  const top=d.ranked[0], a=arch(top), ties=d.ranked.filter(x=>x.w===top.w);
+  result.innerHTML=`<p style="margin:14px 0 4px"><b>${esc(a.name)} ✨</b></p><p style="margin:6px 0">${a.line}</p><p style="margin:6px 0"><b>Why this one?</b> You entered ${f0(top.w)} ${esc(unitOf(top.id,top.w))} a week, your most-used item.${ties.length>1?' There’s a tie, so we chose the first item in your list.':''}</p><p style="margin:6px 0"><b>A little step to try:</b> Bring ${a.swap} when it suits your routine.</p>`;
+ }
+ types.innerHTML=Object.entries(ARCH).map(([id,a])=>`<p style="margin:0 0 12px"><b>${esc(a.name)}</b> · ${esc(itemById(id).name)}<br>${a.line}</p>`).join('')+'<p><b>The Habit Hacker</b> · A custom item you added<br>Find a reusable swap that works for your routine.</p>';
+}
+function renderStory(enter){
+ const d=calc(),c=CARDS[cur];renderPersonality(d);phone.style.setProperty('--cbg',c.bg);phone.style.setProperty('--cink',c.ink);
+ scard.innerHTML=d.weekly>0?c.html(d):`<p class="k">Nothing to wrap yet</p><h2 class="mid">Key in your weekly single-use items to see your Wrapped.</h2><p class="lead">Use the plus and minus buttons to key in a normal week.</p>`;
+ scard.classList.remove('enter');if(enter&&!RM){void scard.offsetWidth;scard.classList.add('enter')}
+ $('count').textContent=`${cur+1} of ${N}`;phone.setAttribute('aria-label',`Card ${cur+1} of ${N}. Tap the right side for next, left side for back.`);
+ $('f1').textContent=f0(d.yearly);$('f2').textContent=money(d.savings);$('f3').textContent=f1(d.co2);
+ if(cur===N-1)markWrapped();
+}
+function updAuto(){$('auto').textContent=playing&&!phone.classList.contains('paused')?'Pause':'Autoplay';$('auto').hidden=RM}
+function go(i){cur=clamp(i,0,N-1);setBars();renderStory(true)}
+function nextC(){if(cur<N-1)go(cur+1);else{playing=false;setBars();updAuto()}}
+function play(){playing=!RM;phone.classList.remove('paused');go(0);updAuto()}
+barsEl.addEventListener('animationend',()=>{if(playing)nextC()});
+phone.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');
+ if(b){e.stopPropagation();if(b.dataset.act==='replay')play();else{markWrapped();location.hash='#pledge'}return}
+ const r=phone.getBoundingClientRect();(e.clientX-r.left<r.width*.35)?go(cur-1):nextC()});
+phone.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nextC()}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+$('next').addEventListener('click',nextC);$('prev').addEventListener('click',()=>go(cur-1));
+$('auto').addEventListener('click',()=>{if(!playing){playing=true;phone.classList.remove('paused');if(cur===N-1)cur=0;go(cur)}else phone.classList.toggle('paused');updAuto()});
+$('play').addEventListener('click',()=>{play();const r=phone.getBoundingClientRect();if(r.top<150||r.bottom>innerHeight)phone.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+$('toPledge').addEventListener('click',markWrapped);
+
+/* ================= PLEDGE ================= */
+let draft={color:COLORS[0][0],shape:'note'},editing=null,lastFix=null;
+$('swatches').innerHTML=COLORS.map(([c,n],i)=>`<button type="button" class="sw2" data-c="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${i===0}"></button>`).join('');
+function lenOpts(per){const o=per==='week'?[[1,'1 week'],[2,'2 weeks'],[4,'4 weeks'],[6,'6 weeks'],[8,'8 weeks'],[12,'12 weeks']]:[[1,'1 month'],[2,'2 months'],[3,'3 months'],[6,'6 months']];const v=+$('gLen').value;$('gLen').innerHTML=o.map(([n,t])=>`<option value="${n}">${t}</option>`).join('');$('gLen').value=o.some(x=>x[0]===v)?v:(per==='week'?4:2)}
+lenOpts('week');
+function goalItems(){$('gItem').innerHTML=items().map(i=>`<option value="${i.id}">${esc(i.unit)}</option>`).join('')+'<option value="any">anything (all items)</option>'}
+function paintDraft(){const n=$('edNote');n.style.setProperty('--nc',draft.color);n.classList.toggle('leaf',draft.shape==='leaf');$$('#swatches .sw2').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===draft.color));$$('#shapeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===draft.shape))}
+function goalHint(){const k=$('gKind').value,n=clamp(parseInt($('gN').value,10)||0,0,99),it=$('gItem').value,per=$('gPer').value;
+ $('gUnit').textContent=k==='byo'?(n===1?'time':'times'):'single-use';
+ const d=calc(),row=d.rows.find(r=>r.id===it),bw=it==='any'?d.weekly:(row?row.w:0),bp=per==='week'?bw:Math.round(bw*52/12);
+ $('gHint').textContent=bw?`Your Wrapped says you use about ${bp} ${unitOf(it,bp)} a ${per} now.${k==='max'&&n>=bp?' Try a number below that.':''}`:''}
+$('swatches').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){draft.color=b.dataset.c;paintDraft()}});
+$('shapeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){draft.shape=b.dataset.v;paintDraft()}});
+$('goalBox').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){$('gN').value=clamp((parseInt($('gN').value,10)||0)+ +b.dataset.g,0,99);goalHint()}});
+['gKind','gN','gItem'].forEach(id=>$(id).addEventListener('input',goalHint));
+$('gPer').addEventListener('change',()=>{lenOpts($('gPer').value);goalHint()});
+/* phones autocorrect natively (autocorrect="on"); this also fixes common typos on laptops */
+$('noteText').addEventListener('input',e=>{
+ const ta=e.target,v=ta.value,pos=ta.selectionStart;if(!e.data||!/[\s.,!?;:]/.test(e.data)||pos!==v.length)return;
+ const m=v.slice(0,pos-1).match(/([A-Za-z']+)$/);if(!m)return;const w=m[1],fix=TYPOS[w.toLowerCase()];if(!fix||fix===w)return;
+ const rep=w[0]===w[0].toUpperCase()&&w!=='i'?fix[0].toUpperCase()+fix.slice(1):fix,start=pos-1-w.length;
+ ta.value=v.slice(0,start)+rep+v.slice(pos-1);const np=start+rep.length+1;ta.setSelectionRange(np,np);
+ lastFix={start,w,rep};$('fixMsg').innerHTML=`Fixed "${esc(w)}" to "${esc(rep)}" <button type="button" id="undoFix">Undo</button>`});
+$('fixMsg').addEventListener('click',e=>{if(e.target.id!=='undoFix'||!lastFix)return;const ta=$('noteText'),v=ta.value,{start,w,rep}=lastFix;if(v.substr(start,rep.length)===rep)ta.value=v.slice(0,start)+w+v.slice(start+rep.length);lastFix=null;$('fixMsg').textContent='';ta.focus()});
+function renderRecap(){
+ const d=calc(),el=$('recap');
+ if(!d.weekly||!S.w.done){el.innerHTML=`<h3>Do your Wrapped first</h3><p style="margin:6px 0 14px">It gives you numbers to aim at, and it's your first quest.</p><a class="btn" href="#wrapped">Unwrap my year</a>`;return}
+ const A=arch(d.ranked[0]);
+ el.innerHTML=`<div class="rib" style="--c:var(--yel);margin:0"><span style="font-size:20px">Your Wrapped</span></div><h3>${name()?esc(name())+', you use':'You use'} about ${f0(d.weekly)} single-use items a week</h3>
+ <div class="tops">${d.ranked.slice(0,4).map(x=>`<span>${esc(x.short)} ${f0(x.w)}/wk</span>`).join('')}</div>
+ <div class="rk"><span>Top habit</span><b>${esc(d.ranked[0].name)}</b></div><div class="rk"><span>A year at this pace</span><b>${f0(d.yearly)} items</b></div><div class="rk"><span>Going BYO ${S.w.rate}% saves</span><b>${money(d.savings)}/yr</b></div><div class="rk"><span>Waste kept out of the bin</span><b>${f1(d.kg)} kg/yr</b></div>
+ <span class="who">${A.name}</span><p style="font-size:14px;margin:10px 0 0">Start with ${A.swap}. <a href="#wrapped">Change my Wrapped</a></p>`;
+}
+const kindOf=id=>SUGG[id]?SUGG[id](1)[1]:'byo';
+function renderSugg(){
+ const d=calc(),top=d.ranked.filter(x=>SUGG[x.id]).slice(0,3);
+ if(!top.length||!S.w.done){$('sugg').innerHTML='<p class="note" style="margin:0">Finish your Wrapped to get pledge ideas made for you.</p>';return}
+ $('sugg').innerHTML=top.map(x=>{const n=kindOf(x.id)==='max'?Math.max(0,Math.floor(x.w/2)):Math.max(1,Math.round(x.w/2));const[t,k]=SUGG[x.id](n);return`<button type="button" data-s="${x.id}" data-k="${k}" data-n="${n}" data-t="${esc(t)}">${esc(t)}<small>You use about ${f0(x.w)} ${esc(unitOf(x.id,x.w))} a week now</small></button>`}).join('');
+}
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;$('noteText').value=b.dataset.t;$('gKind').value=b.dataset.k;$('gN').value=b.dataset.n;$('gItem').value=b.dataset.s;goalHint();$('noteText').focus()});
+const goalText=p=>p.kind==='byo'?`BYO ${unitOf(p.item,p.target)} ${p.target}× a ${p.per}`:`At most ${p.target} ${unitOf(p.item,p.target)} a ${p.per}`;
+const lenText=p=>`${p.len} ${p.per}${p.len>1?'s':''}`;
+function renderBoard(){
+ if(!S.pledges.length){$('board').innerHTML=`<div class="empty" style="grid-column:1/-1">Your board is empty. Write your first pledge above and pin it.</div>`;return}
+ $('board').innerHTML=S.pledges.map(p=>{const st=pledgeState(p),s=p.archived||st.finished?null:st.curE.s;
+  return`<article class="pn${p.shape==='leaf'?' leaf':''}${p.archived?' archived':''}" style="--nc:${esc(p.color)}"><p>${esc(p.text)}</p><span class="gl">${esc(goalText(p))} · ${lenText(p)}</span><div class="ft">${s?pillHTML(s,p.kind):pillHTML('met',p.kind,p.archived?'Done':'Complete')}<span class="tools"><button type="button" data-edit="${p.id}">Edit</button><button type="button" data-del="${p.id}">Remove</button></span></div></article>`}).join('');
+}
+$('board').addEventListener('click',e=>{
+ const ed=e.target.closest('[data-edit]'),del=e.target.closest('[data-del]');
+ if(del){const p=S.pledges.find(x=>x.id===del.dataset.del);if(p)confirmBox('Remove this pledge?','It comes off your board and your quests.','Remove',()=>{S.pledges=S.pledges.filter(x=>x!==p);save();renderBoard()})}
+ if(ed){const p=S.pledges.find(x=>x.id===ed.dataset.edit);if(!p)return;editing=p.id;draft={color:p.color,shape:p.shape};paintDraft();$('noteText').value=p.text;$('gKind').value=p.kind;$('gN').value=p.target;goalItems();$('gItem').value=p.item;$('gPer').value=p.per;lenOpts(p.per);$('gLen').value=p.len;goalHint();
+  $('pinBtn').textContent='Save changes';$('cancelEdit').classList.remove('hide');$('edNote').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+});
+function resetComposer(){editing=null;$('noteText').value='';$('pinBtn').textContent='Pin my pledge';$('cancelEdit').classList.add('hide');$('fixMsg').textContent=''}
+$('cancelEdit').addEventListener('click',resetComposer);
+$('pinBtn').addEventListener('click',()=>{
+ const text=$('noteText').value.trim().replace(/\s+/g,' ');
+ if(text.length<4){toast('Write your pledge on the note first','worried');$('noteText').focus();return}
+ const g={kind:$('gKind').value,target:clamp(parseInt($('gN').value,10)||0,0,99),item:$('gItem').value,per:$('gPer').value,len:+$('gLen').value||4};
+ if(g.kind==='byo'&&g.target<1){toast('Set your BYO goal to at least 1','worried');return}
+ needAccount('Make an account so your pledge is saved and you can check in on it later.',()=>{
+  if(editing){const p=S.pledges.find(x=>x.id===editing);if(p){const changed=p.per!==g.per||p.item!==g.item||p.kind!==g.kind;Object.assign(p,{text,color:draft.color,shape:draft.shape},g);if(changed){p.start=ymd(periodOf(g.per,new Date()).start);p.reviews={};p.targets={}}}toast('Pledge updated')}
+  else{S.pledges.unshift({id:rid(),text,color:draft.color,shape:draft.shape,...g,start:ymd(periodOf(g.per,new Date()).start),created:Date.now(),reviews:{},targets:{}});toast('Pinned! Now log your BYO for XP','cheer')}
+  save();resetComposer();renderBoard();$('board').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+ });
+});
+function renderPledge(){$('plHusky').innerHTML=husky('happy','both');renderRecap();renderSugg();if(!editing){goalItems();const d=calc();if(d.ranked[0]&&SUGG[d.ranked[0].id]){$('gItem').value=d.ranked[0].id;$('gKind').value=kindOf(d.ranked[0].id)}}goalHint();paintDraft();renderBoard()}
+
+/* ================= LOG ================= */
+let calM=new Date(),selKey=ymd(today0()),askedLog=false;
+const entryOf=(k,weekly)=>(weekly?S.wlogs:S.logs)[k]||null;
+function tone(e){if(!e)return'';const u=tot(e.u),b=tot(e.b);if(!u&&!b)return'zero';const r=b/(b+u);return r>=.67?'good':r>=.34?'warn':'bad'}
+const TSYM={good:'s-check',warn:'s-warn',bad:'s-x',zero:'s-check'};
+function renderLog(){
+ $('logHusky').innerHTML=husky('happy','box');
+ $$('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v===S.mode)+''));
+ const weekly=S.mode==='weekly',y=calM.getFullYear(),m=calM.getMonth(),start=weekStart(new Date(y,m,1)),t0=today0();
+ $('mTitle').textContent=`${MONL[m]} ${y}`;if(weekly)selKey=ymd(weekStart(parseYmd(selKey)));
+ let html='';
+ for(let i=0;i<42;i++){const d=addDays(start,i);if(i>=35&&d.getMonth()!==m)break;
+  const k=ymd(d),wk=ymd(weekStart(d)),fut=d>t0,e=weekly?entryOf(wk,true):entryOf(k,false),tn=tone(e),sel=weekly?wk===selKey:k===selKey;
+  const bits=e&&!weekly?`<small>${tot(e.b)} BYO · ${tot(e.u)} used</small>`:'';
+  html+=`<button type="button" class="day${d.getMonth()!==m?' out':''}${fut?' fut':''}${k===ymd(t0)?' today':''}${sel?' sel':''}${tn?' d-'+tn:''}" data-k="${k}" ${fut?'disabled':''} aria-label="${DOW[d.getDay()]} ${fmtD(d)}${tn?', logged':''}">${d.getDate()}${tn&&(!weekly||d.getDay()===1)?`<svg class="sym" aria-hidden="true"><use href="#${TSYM[tn]}"/></svg>`:''}${bits}</button>`}
+ $('days').innerHTML=html;$('mNext').disabled=new Date(y,m+1,1)>t0;renderEntry();
+}
+function renderEntry(){
+ const weekly=S.mode==='weekly',k=selKey,d=parseYmd(k),logged=!!entryOf(k,weekly),e=entryOf(k,weekly)||{u:{},b:{}},bT=tot(e.b),uT=tot(e.u);
+ $('entry').innerHTML=`<h3 style="font-size:26px">${weekly?`Week of ${fmtD(d)}`:`${DOW[d.getDay()]} ${fmtD(d)}`}</h3><p class="sub" style="margin:4px 0 0">${weekly?'Totals for the whole week.':'What happened today?'} ${logged?'<span class="pill s-good" style="margin-left:4px"><svg aria-hidden="true"><use href="#s-check"/></svg>Logged</span>':''}</p>
+ <div class="etot"><span><b>${bT}</b>brought my own</span><span><b>${uT}</b>single-use</span><span><b>${bT+uT?Math.round(bT/(bT+uT)*100)+'%':'–'}</b>BYO rate</span><span style="background:var(--yel)"><b>+${bT*2}</b>XP</span></div>
+ ${items().map(it=>`<div class="erow"><span class="icb">${icon(it.id,'ic')}</span><b>${esc(it.name)}</b><div class="cnt">${['b','u'].map(t=>`<label class="${t}">${t==='b'?'Brought my own':'Single-use'}<span class="step"><button type="button" data-l="${it.id}" data-t="${t}" data-d="-1" aria-label="One fewer ${t==='b'?'BYO':'single-use'} ${esc(it.one)}">−</button><input type="number" min="0" max="99" inputmode="numeric" data-l="${it.id}" data-t="${t}" value="${e[t][it.id]||0}" aria-label="${t==='b'?'BYO':'Single-use'} ${esc(it.unit)}"><button type="button" data-l="${it.id}" data-t="${t}" data-d="1" aria-label="One more ${t==='b'?'BYO':'single-use'} ${esc(it.one)}">+</button></span></label>`).join('')}</div></div>`).join('')}
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">${logged?`<button type="button" class="btn w sm" id="clrDay">Clear this ${weekly?'week':'day'}</button>`:`<button type="button" class="btn g sm" id="zeroDay">Nothing used ${weekly?'this week':'today'}</button>`}<a class="btn p sm" href="#quests">See my quests</a></div>`;
+}
+function setLog(id,t,v){const src=S.mode==='weekly'?S.wlogs:S.logs,e=src[selKey]||(src[selKey]={u:{},b:{}});if(v>0)e[t][id]=v;else delete e[t][id];save()}
+function refreshLog(src){const st=scrollY,f=src&&src.dataset&&src.dataset.l?[src.tagName,src.dataset.l,src.dataset.t,src.dataset.d]:null;renderLog();if(f){const el=$('entry').querySelector(`${f[0]==='BUTTON'?'button':'input'}[data-l="${f[1]}"][data-t="${f[2]}"]${f[3]?`[data-d="${f[3]}"]`:''}`);el&&el.focus({preventScroll:true})}scrollTo(0,st)}
+$('entry').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-d]');
+ if(b){if(!S.user&&!askedLog){askedLog=true;needAccount('Make an account so your logs count for XP and the leaderboard.',null)}const src=S.mode==='weekly'?S.wlogs:S.logs,c=(src[selKey]&&src[selKey][b.dataset.t][b.dataset.l])||0;setLog(b.dataset.l,b.dataset.t,clamp(c+ +b.dataset.d,0,99));refreshLog(b);return}
+ if(e.target.id==='zeroDay'){(S.mode==='weekly'?S.wlogs:S.logs)[selKey]={u:{},b:{}};save();renderLog();toast('Logged. Clean day!','cheer')}
+ if(e.target.id==='clrDay'){delete(S.mode==='weekly'?S.wlogs:S.logs)[selKey];save();renderLog()}
+});
+$('entry').addEventListener('change',e=>{const t=e.target;if(t.dataset.l){setLog(t.dataset.l,t.dataset.t,clamp(parseInt(t.value,10)||0,0,99));refreshLog(t)}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;selKey=S.mode==='weekly'?ymd(weekStart(parseYmd(b.dataset.k))):b.dataset.k;renderLog();if(innerWidth<820)$('entry').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+$('mPrev').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderLog()});
+$('mNext').addEventListener('click',()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderLog()});
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;S.mode=b.dataset.v;save();selKey=S.mode==='weekly'?ymd(weekStart(today0())):ymd(today0());renderLog()});
+
+/* ================= QUESTS / CHECK-IN ================= */
+function renderCheckin(){
+ $$('#freqSeg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v===S.freq)+''));
+ const now=new Date(),t0=today0(),wk=S.freq==='week',q=periodOf(S.freq,now),pq=prevP(q),r=sumRange(q.start,q.end),pr=sumRange(pq.start,pq.end),d=calc();
+ $('ciTag').textContent=wk?'This week':'This month';$('ciTitle').textContent=wk?`Week of ${fmtD(q.start)}`:MONL[q.start.getMonth()];
+ let cells=[];
+ if(wk){for(let i=0;i<7;i++){const dd=addDays(q.start,i),e=S.logs[ymd(dd)]||(i===0?S.wlogs[ymd(q.start)]:null)||null;cells.push({lab:DOW[dd.getDay()],sub:e?`${tot(e.b)} BYO`:(dd>t0?'':'–'),tn:tone(e),fut:dd>t0,today:+dd===+t0})}}
+ else{let s=weekStart(q.start);while(s<q.end){const rr=sumRange(s,addDays(s,7)),e=rr.n?{b:rr.b,u:rr.u}:null;cells.push({lab:fmtD(s),sub:e?`${rr.B} BYO`:(s>t0?'':'–'),tn:tone(e),fut:s>t0,today:s<=t0&&t0<addDays(s,7)});s=addDays(s,7)}}
+ const strip=`<div class="strip" style="grid-template-columns:repeat(${cells.length},minmax(0,1fr))">${cells.map(c=>`<a href="#log" class="${c.tn?'d-'+c.tn:''}${c.fut?' fut':''}${c.today?' today':''}">${c.lab}${c.tn?`<svg aria-hidden="true"><use href="#${TSYM[c.tn]}"/></svg>`:'<svg aria-hidden="true" style="opacity:.35"><use href="#s-dot"/></svg>'}<small>${c.sub}</small></a>`).join('')}</div>`;
+ const rate=r.B+r.U?Math.round(r.B/(r.B+r.U)*100):null,prate=pr.B+pr.U?Math.round(pr.B/(pr.B+pr.U)*100):null;
+ const pdays=(q.end-q.start)/864e5,frac=clamp((now-q.start)/(q.end-q.start),0,1),base=Math.round(d.weekly*pdays/7),pace=base*frac;
+ const useCol=!r.n?'#9aa3c8':r.U<=pace?'var(--grn)':r.U<=base?'var(--yel)':'var(--red)';
+ const m1=`<div class="meter"><div class="lab"><span>BYO rate</span><b>${rate==null?'–':rate+'%'}</b></div><div class="bar" role="img" aria-label="BYO rate ${rate??0}%"><i style="width:${rate||0}%;--c:var(--grn)"></i>${prate!=null?`<span class="pace" style="left:${prate}%" title="Last ${wk?'week':'month'}"></span>`:''}</div><p class="note" style="margin:6px 0 0">${prate!=null?`The line is last ${wk?'week':'month'} (${prate}%). Beat it!`:'Share of everything you logged that was BYO.'}</p></div>`;
+ const m2=S.w.done&&base?`<div class="meter"><div class="lab"><span>Single-use vs your Wrapped</span><b>${r.U} / ${base}</b></div><div class="bar" role="img" aria-label="${r.U} of usual ${base}"><i style="width:${clamp(r.U/base,0,1)*100}%;--c:${useCol}"></i><span class="pace" style="left:${(frac*100).toFixed(1)}%" title="Your usual pace by today"></span></div><p class="note" style="margin:6px 0 0">Stay left of the line to beat your old habits.</p></div>`:'';
+ let saved=0;for(const k in r.b){const a=S.w.a[k];if(a)saved+=r.b[k]*a.save}
+ const ds=dayStreak(),act=S.pledges.filter(p=>!p.archived),states=act.map(p=>pledgeState(p));
+ const anyOff=states.some(st=>st.curE&&(st.curE.s==='off'||st.curE.s==='close')),mood=!r.n?'sleepy':anyOff?'worried':'happy';
+ const say=!r.n?`Nothing logged this ${wk?'week':'month'} yet. Wake me up with a log!`:anyOff?'A pledge is slipping. Check the tips below, you can do it!':rate>=70?'You\'re smashing it! Keep going!':'Nice work. Every BYO counts!';
+ $('qHusky').innerHTML=husky(mood==='happy'&&rate>=70?'cheer':mood,mood==='sleepy'?'none':'cup');
+ $('wkCard').innerHTML=`<div class="hk-say">${husky(mood,mood==='sleepy'?'none':'cup')}<span class="bub">${esc(say)}</span></div>${strip}${m1}${m2}<div class="streak"><svg aria-hidden="true"><use href="#flame"/></svg><div><b>${ds} day${ds===1?'':'s'}</b> <span style="font:800 18px var(--disp);text-shadow:var(--ol)">BYO streak</span><div style="font-size:14px">${ds?`${money(saved)} saved this ${wk?'week':'month'} so far`:'Bring your own today to start one'}</div></div></div>`;
+ const P=progress();let shown=false;
+ $('qCount').textContent=`${P.done.length} / ${QUESTS.length}`;
+ $('quests').innerHTML=QUESTS.map(qq=>{const dn=P.doneIds.has(qq.id),nx=!dn&&!shown;if(nx)shown=true;
+  return`<li class="${dn?'done':nx?'next':'lock'}"><span class="bx">${dn?'<svg aria-hidden="true"><use href="#s-check"/></svg>':''}</span><span><b>${qq.t}</b><small>${qq.d}</small></span>${dn?'<span class="xpc">Done</span>':nx?`<a class="btn g sm" href="#${qq.go}">Go +${qq.xp}</a>`:`<span class="xpc">+${qq.xp} XP</span>`}</li>`}).join('');
+ $('goals').innerHTML=act.length?act.map(goalCard).join(''):`<div class="empty">${husky('sleepy','none').replace('class="husky"','class="husky" style="width:90px;height:auto;display:block;margin:0 auto 8px"')}No pledges yet. Pin one and it shows up here with a progress bar.<br><a class="btn r" style="margin-top:14px" href="#pledge">Make my pledge</a></div>`;
+}
+const stepOf=p=>p.per==='month'?2:1;
+const harderOf=p=>p.kind==='byo'?p.target+stepOf(p):Math.max(0,p.target-stepOf(p));
+const easierOf=p=>p.kind==='byo'?Math.max(1,p.target-stepOf(p)):p.target+stepOf(p);
+const tgtTxt=(p,n)=>p.kind==='byo'?`${n}×`:`max ${n}`;
+function goalCard(p){
+ const st=pledgeState(p);let s,body='',prompt='';
+ if(st.finished){s='met';prompt=`<div class="prompt fin"><p>Pledge complete! You hit it ${st.metCount} of ${p.len} ${p.per}s.</p><div class="btns"><button class="btn sm" data-a="renew-hard" data-p="${p.id}">Go again, harder (${tgtTxt(p,harderOf(p))})</button><button class="btn w sm" data-a="renew" data-p="${p.id}">Same goal again</button><button class="btn w sm" data-a="archive" data-p="${p.id}">Mark as done</button></div></div>`}
+ else{
+  const e=st.curE;s=e.s;
+  const pct=e.target?clamp(e.val/e.target,0,1):(e.val?1:0),col={good:'var(--grn)',warn:'var(--yel)',bad:'var(--red)',none:'#9aa3c8'}[stMeta(s,p.kind)[0]];
+  body=`<div class="bar" role="img" aria-label="${e.val} of ${e.target}"><i style="width:${(pct*100).toFixed(1)}%;--c:${col}"></i>${!e.done?`<span class="pace" style="left:${(e.frac*100).toFixed(1)}%" title="Where you'd be on pace today"></span>`:''}</div>
+   <div class="pnum"><span><b style="font:800 20px var(--disp)">${e.val}</b> ${p.kind==='byo'?`of ${e.target} BYO ${esc(unitOf(p.item,e.target))}`:`of your limit of ${e.target} ${esc(unitOf(p.item,e.target))}`}</span><span>${e.left} day${e.left===1?'':'s'} left · ${p.per} ${st.idx+1} of ${p.len}</span></div>`;
+  const tips=n=>`<ul class="tips">${(TIPS[p.item]||TIPS.any).slice(0,n).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  if(st.pending){const L=st.pending;
+   prompt=L.e.s==='met'?`<div class="prompt up"><p>You cleared last ${p.per}! (${L.e.val} ${p.kind==='byo'?'BYO':'used'}, goal ${L.e.target}) Level it up?</p><div class="btns"><button class="btn sm" data-a="harder" data-p="${p.id}">Harder: ${tgtTxt(p,harderOf(p))} a ${p.per}</button><button class="btn b sm" data-a="longer" data-p="${p.id}">Longer: +${p.per==='week'?'2 weeks':'1 month'}</button><button class="btn w sm" data-a="keep" data-p="${p.id}">Keep it</button></div></div>`
+   :`<div class="prompt down"><p>Last ${p.per} didn't go to plan (${L.e.val} ${p.kind==='byo'?'BYO':'used'}, goal ${L.e.target}). That's okay! Make it easier for now?</p><div class="btns"><button class="btn g sm" data-a="easier" data-p="${p.id}">Easier: ${tgtTxt(p,easierOf(p))} a ${p.per}</button><button class="btn w sm" data-a="keep" data-p="${p.id}">Keep my goal</button></div>${tips(3)}</div>`;
+  }else if(s==='off'||s==='close')prompt=tips(2);
+  else if(s==='none')prompt=`<p class="note">Log your ${p.per} to see if you're on track. <a href="#log">Log now</a></p>`;
+ }
+ const[c,ic]=stMeta(s,p.kind);
+ const hist=st.completed.length?`<div class="hist" aria-label="Past ${p.per}s">${st.completed.map(x=>{const[hc,hi,ht]=stMeta(x.e.s,p.kind);return`<span class="s-${hc}" title="${pLabel(x.q)}: ${ht}"><svg aria-hidden="true"><use href="#${hi}"/></svg></span>`}).join('')}${st.streak>1?`<b style="font:800 17px var(--disp);margin-left:4px;text-shadow:var(--ol)">${st.streak} in a row!</b>`:''}</div>`:'';
+ return`<article class="panel gc"><div class="gsym s-${c}"><svg aria-hidden="true"><use href="#${ic}"/></svg></div><div><h3>${esc(p.text)}</h3><div class="gline">${esc(goalText(p))} · ${lenText(p)} ${st.finished?pillHTML('met',p.kind,'Complete'):pillHTML(s,p.kind)}</div>${body}${hist}${prompt}</div></article>`;
+}
+function freezeTargets(p){p.targets=p.targets||{};pledgePeriods(p).slice(0,-1).forEach(q=>{if(p.targets[q.key]==null)p.targets[q.key]=p.target})}
+$('goals').addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const p=S.pledges.find(x=>x.id===b.dataset.p);if(!p)return;
+ const st=pledgeState(p),a=b.dataset.a,key=st.pending&&st.pending.q.key;freezeTargets(p);p.reviews=p.reviews||{};
+ if(a==='harder'){p.target=harderOf(p);S.leveled=true;toast(`Levelled up! New goal: ${tgtTxt(p,p.target)} a ${p.per}`,'cheer')}
+ if(a==='easier'){p.target=easierOf(p);toast(`Eased to ${tgtTxt(p,p.target)}. You've got this!`)}
+ if(a==='longer'){p.len+=p.per==='week'?2:1;toast(`Extended to ${lenText(p)}`,'cheer')}
+ if(a==='keep')toast('Goal kept');
+ if(key&&['harder','easier','longer','keep'].includes(a))p.reviews[key]=a;
+ if(a==='renew'||a==='renew-hard'){if(a==='renew-hard'){p.target=harderOf(p);S.leveled=true}p.start=ymd(periodOf(p.per,new Date()).start);p.reviews={};p.targets={};toast('New round started','cheer')}
+ if(a==='archive'){p.archived=true;toast('Nice work! Pledge marked as done','cheer')}
+ save();renderCheckin();
+});
+$('freqSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){S.freq=b.dataset.v;save();renderCheckin()}});
+
+/* ================= FRIENDS ================= */
+let lbView='friends';
+function renderFriends(){
+ $('frHusky').innerHTML=husky('cheer','none');
+ const me=statsFor();
+ $('myCard').innerHTML=S.user?`<div class="panel tcard"><div class="top2"><div class="star" aria-hidden="true"><span>${me.lv}</span></div><div><h3>${esc(S.user)}</h3><span class="lvl">${LEVELS[me.lv-1][1]} · ${me.xp} XP</span></div></div>
+  <div class="st"><div><b>${me.weekByo}</b><span>BYO this week</span></div><div><b>${me.streak}</b><span>day streak</span></div><div><b>${me.allByo}</b><span>BYO all time</span></div></div>
+  <p style="margin:12px 0 0;font-size:14px;font-weight:900">Tell friends your username: ${esc(S.user)}</p></div>`
+  :`<div class="panel"><h3>Join the leaderboard</h3><p class="sub">Make an account, then add friends by username.</p><button class="btn g" style="margin-top:14px" id="frJoin">Create account</button></div>`;
+ const fj=$('frJoin');if(fj)fj.onclick=()=>needAccount('',renderFriends);
+ $('fMsg').textContent=S.friends.length?`Friends: ${S.friends.join(', ')}`:'';
+ $$('#lbSeg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v===lbView)+''));
+ loadBoard();
+}
+async function loadBoard(){
+ const lb=$('lb'),me=S.user?{username:S.user,stats:statsFor(),you:true}:null;let rows=[];
+ if(CLOUD){lb.innerHTML='<li style="display:block">Loading…</li>';
+  try{const names=lbView==='friends'?S.friends:null;rows=lbView==='friends'&&!names.length?[]:(await rpc('byo_board',{p_names:names}))||[];rows=rows.filter(r=>!S.user||r.username.toLowerCase()!==S.user.toLowerCase())}
+  catch(e){lb.innerHTML=`<li style="display:block">Couldn't load the leaderboard. Check your connection and tap Refresh.</li>`;return}}
+ if(me)rows.push(me);
+ rows.sort((a,b)=>(b.stats.weekByo||0)-(a.stats.weekByo||0)||(b.stats.xp||0)-(a.stats.xp||0));
+ if(!rows.length){lb.innerHTML=`<li style="display:block">${S.user?'Add a friend by username to start your leaderboard.':'Make an account to join the leaderboard.'}${CLOUD?'':' (Demo mode: friends need the database connected.)'}</li>`;return}
+ lb.innerHTML=rows.map((r,i)=>{const s=r.stats||{},lv=clamp(s.lv||1,1,7);return`<li class="${r.you?'you':''}"><span class="rk">${i+1}</span><div class="star" aria-hidden="true"><span>${lv}</span></div><span class="nm2"><b>${esc(r.username)}${r.you?' (you)':''}</b><small>${LEVELS[lv-1][1]} · ${s.xp||0} XP${s.streak?` · ${s.streak}-day streak`:''}</small>${!r.you&&lbView==='friends'?`<button class="x" data-rmf="${esc(r.username)}">remove</button>`:''}</span><span class="sc"><b>${s.weekByo||0}</b><small>BYO this week</small></span></li>`}).join('');
+}
+$('lbSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){lbView=b.dataset.v;renderFriends()}});
+$('lbRefresh').addEventListener('click',()=>{queueSync();loadBoard()});
+$('lb').addEventListener('click',e=>{const b=e.target.closest('[data-rmf]');if(!b)return;const n=b.dataset.rmf;confirmBox(`Remove ${n}?`,'They come off your friends leaderboard.','Remove',()=>{S.friends=S.friends.filter(x=>x.toLowerCase()!==n.toLowerCase());save();renderFriends()})});
+$('addF').addEventListener('submit',e=>{e.preventDefault();needAccount('Make an account first, then add friends by username.',async()=>{
+ const n=$('fName').value.trim();$('fMsg').textContent='';
+ if(!UNAME.test(n)){$('fMsg').textContent='Usernames are 3 to 16 letters, numbers or _';return}
+ if(n.toLowerCase()===S.user.toLowerCase()){$('fMsg').textContent="That's you!";return}
+ if(S.friends.some(x=>x.toLowerCase()===n.toLowerCase())){$('fMsg').textContent='Already your friend';return}
+ if(!CLOUD){$('fMsg').textContent='Friends need the database connected (demo mode).';return}
+ try{const r=await rpc('byo_board',{p_names:[n]});if(!r||!r.length){$('fMsg').textContent=`No player called ${n}. Check the spelling.`;return}
+  S.friends.push(r[0].username);save();$('fName').value='';toast(`${r[0].username} added!`,'cheer');lbView='friends';renderFriends()}
+ catch(x){$('fMsg').textContent="Couldn't reach the server. Try again."}})});
+
+/* ================= ADMIN ================= */
+let adPass=null,adRows=null,adView='dash',adTimer=null;
+try{adPass=sessionStorage.getItem('byo.adpass')}catch(e){}
+function hiddenSet(){try{return new Set(JSON.parse(ls.get('byo.hidden')||'[]'))}catch(e){return new Set()}}
+function renderAdmin(){
+ clearInterval(adTimer);
+ if(!CLOUD&&!adPass){$('adSeg').classList.add('hide');$('adBody').innerHTML=`<form class="panel" id="adForm" style="max-width:420px"><h3>Team sign-in</h3><p class="sub">Enter the team passcode to open this prototype.</p><label class="lbl" for="adP">Team passcode</label><input class="txt" id="adP" type="password" autocomplete="off"><p class="err" id="adErr"></p><button class="btn" type="submit">Open team space</button><p class="note">Prototype access only; a live site requires secure server-side protection.</p></form>`;
+ $('adForm').onsubmit=e=>{e.preventDefault();if($('adP').value.trim().toUpperCase()==='BOOTH2027-02'){adPass='preview';try{renderAdmin()}catch(err){adPass=null;$('adErr').textContent='The team space could not open. Please reload this page and try again.';console.error(err)}}else $('adErr').textContent='That passcode does not match. Please try again.'};return}
+ if(CLOUD&&!adPass){$('adSeg').classList.add('hide');$('adBody').innerHTML=`<form class="panel" id="adForm" style="max-width:420px"><h3 style="margin-bottom:12px">Team sign-in</h3><label class="lbl" for="adP">Team passcode</label><input class="txt" id="adP" type="password" autocomplete="current-password"><p class="err" id="adErr"></p><button class="btn" type="submit">Open dashboard</button></form>`;
+  $('adForm').onsubmit=async e=>{e.preventDefault();const p=$('adP').value;try{adRows=await rpc('byo_admin_list',{p_pass:p});adPass=p;try{sessionStorage.setItem('byo.adpass',p)}catch(x){}renderAdmin()}catch(x){$('adErr').textContent='Wrong passcode, or no connection.'}};return}
+ $('adSeg').classList.remove('hide');$$('#adSeg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v===adView)+''));
+ const load=async()=>{if(!CLOUD){adRows=S.user||S.w.done||S.pledges.length?[{username:S.user||'(guest)',age:S.age,data:S,stats:statsFor(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()}]:[];return}
+  try{adRows=await rpc('byo_admin_list',{p_pass:adPass})}catch(e){if(/passcode/i.test(e.message)){adPass=null;try{sessionStorage.removeItem('byo.adpass')}catch(x){}renderAdmin()}}};
+ const draw=()=>{if(route()!=='admin')return;drawAdminView()};
+ if(!CLOUD){adRows=S.user||S.w.done||S.pledges.length?[{username:S.user||'(guest)',age:S.age,data:S,stats:statsFor(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()}]:[];draw()}else{if(adRows)draw();load().then(draw).catch(err=>{console.error(err);$('adBody').innerHTML='<p class="demo">Unable to load team data. Please check the connection and try again.</p>'})}
+ adTimer=setInterval(()=>{if(route()!=='admin'){clearInterval(adTimer);return}if(adView==='people'&&$('adBody').querySelector('.det,:focus'))return;load().then(draw)},30000);
+}
+$('adSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){adView=b.dataset.v;$$('#adSeg button').forEach(x=>x.setAttribute('aria-pressed',(x===b)+''));drawAdminView()}});
+function drawAdminView(){({dash:adDash,analytics:adAnalytics,people:adPeople,wall:adWall,downloads:adDownloads}[adView]||adDash)()}
+function rowData(r){const d=r.data;return sane(d)?fixup(d):null}
+function ageBand(a){return a==null?'Not given':a<13?'Under 13':a<=16?'13–16':a<=19?'17–19':a<=25?'20–25':a<=40?'26–40':'41+'}
+function enrich(){const now=new Date();return(adRows||[]).map(r=>{const X=rowData(r);const st=X?statsFor(X):(r.stats||{});const c=X?(()=>{const s0=S;S=X;const v=calc();S=s0;return v})():null;
+ const allR=X?allTime(X):{B:0,U:0,n:0},ps=X?X.pledges.map(p=>({p,st:pledgeState(p,now,X)})):[];
+ return{r,X,st,c,allR,ps,top:c&&c.ranked[0]?c.ranked[0].short:'–'}})}
+function adDash(){
+ const E=enrich(),n=E.length,wrapped=E.filter(x=>x.X&&x.X.w.done).length,pledges=E.reduce((t,x)=>t+x.ps.length,0),pledgers=E.filter(x=>x.ps.length).length;
+ const active=E.filter(x=>x.st.weekDays>0).length,logged=E.filter(x=>x.allR.n>0).length,B=E.reduce((t,x)=>t+x.allR.B,0),U=E.reduce((t,x)=>t+x.allR.U,0);
+ let cS=0,cN=0;E.forEach(x=>{if(x.st.weekDays>0&&x.X&&x.X.w.done&&x.c&&x.c.weekly>0){const base=x.c.weekly*Math.min(7,x.st.weekDays)/7;if(base>0){cS+=(x.st.weekUse-base)/base;cN++}}});
+ const counts={good:0,warn:0,bad:0,none:0};E.forEach(x=>x.ps.forEach(({p,st})=>{if(p.archived||st.finished)return;counts[stMeta(st.curE.s,p.kind)[0]]++}));
+ const ages={};E.forEach(x=>{const b=ageBand(x.r.age);ages[b]=(ages[b]||0)+1});
+ const itemsC={};E.forEach(x=>x.ps.forEach(({p})=>{const k=p.item==='any'?'Anything':(BASE.find(b=>b.id===p.item)?.short||'Custom');itemsC[k]=(itemsC[k]||0)+1}));
+ const lv={};E.forEach(x=>{const l=LEVELS[(x.st.lv||1)-1][1];lv[l]=(lv[l]||0)+1});
+ const bars=(obj,keys)=>{const ks=(keys||Object.keys(obj).sort((a,b)=>obj[b]-obj[a])).filter(k=>obj[k]);const mx=Math.max(1,...ks.map(k=>obj[k]));return ks.length?`<div class="hb">${ks.map(k=>`<div title="${esc(k)}: ${obj[k]}"><span>${esc(k)}</span><span class="t"><i style="width:${(obj[k]/mx*100).toFixed(1)}%"></i></span><b>${obj[k]}</b></div>`).join('')}</div>`:'<p class="note">No data yet</p>'};
+ const t=counts.good+counts.warn+counts.bad+counts.none;
+ $('adBody').innerHTML=`${CLOUD?'':'<p class="demo">Demo mode: showing this phone only. Paste your Supabase details at the top of the HTML file to see everyone.</p>'}
+ <div class="team-intro"><h2>Your booth at a glance</h2><p class="sub">Start here for a quick overview. Open Analytics for definitions and Data downloads for CSV files.</p></div>
+ <div class="kpis">
+  <div class="panel kpi"><span>Accounts</span><b>${n}</b><small>username sign-ups</small></div>
+  <div class="panel kpi"><span>Wrapped done</span><b>${wrapped}</b><small>${n?Math.round(wrapped/n*100):0}% of accounts</small></div>
+  <div class="panel kpi"><span>Pledges pinned</span><b>${pledges}</b><small>by ${pledgers} ${pledgers===1?'person':'people'}</small></div>
+  <div class="panel kpi"><span>Logging this week</span><b>${active}</b><small>${logged} have ever logged</small></div>
+  <div class="panel kpi"><span>BYO actions</span><b>${f0(B)}</b><small>${B+U?Math.round(B/(B+U)*100):0}% BYO rate overall</small></div>
+  <div class="panel kpi"><span>Single-use vs Wrapped</span><b>${cN?(cS/cN>0?'+':'')+Math.round(cS/cN*100)+'%':'–'}</b><small>avg change this week, ${cN} ${cN===1?'person':'people'}</small></div>
+ </div>
+ <div class="ad-grid">
+  <div class="panel"><h3>Pledge status now</h3><div class="stt">${[['good','On track or met','s-check'],['warn','A bit behind','s-warn'],['bad','Off track','s-x'],['none','No logs yet','s-dot']].map(([k,l,ic])=>`<div><span class="pill s-${k}"><svg aria-hidden="true"><use href="#${ic}"/></svg>${l}</span><b style="font:800 22px var(--disp)">${counts[k]}${t?` <small style="font:14px Nunito;color:var(--muted)">(${Math.round(counts[k]/t*100)}%)</small>`:''}</b></div>`).join('')}</div></div>
+  <div class="panel"><h3>Age groups</h3>${bars(ages,['Under 13','13–16','17–19','20–25','26–40','41+','Not given'])}</div>
+  <div class="panel"><h3>Pledged on</h3>${bars(itemsC)}<h3 style="margin-top:18px">Levels</h3>${bars(lv,LEVELS.map(l=>l[1]))}</div>
+ </div>
+ <div class="adbar"><button class="btn w sm" data-admin-open="analytics">Explore analytics</button><button class="btn w sm" data-admin-open="downloads">Get data downloads</button></div>`;
+ $('adBody').querySelectorAll('[data-admin-open]').forEach(b=>b.onclick=()=>{adView=b.dataset.adminOpen;renderAdmin()});
+}
+function adAnalytics(){
+ const E=enrich(), n=E.length, wrapped=E.filter(x=>x.X&&x.X.w.done).length, pledgers=E.filter(x=>x.ps.length>0).length, pledges=E.reduce((a,x)=>a+x.ps.length,0), loggers=E.filter(x=>x.allR.n>0).length, actions=E.reduce((a,x)=>a+x.allR.B,0);
+ const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+ $('adBody').innerHTML=`<div class="team-intro"><h2>Campaign analytics</h2><p class="sub">Understand participation and repeat activity. Counts use available records; each person is counted once unless stated otherwise.</p></div>
+ ${CLOUD?'':'<p class="demo">Prototype data only: this device. Connect a database before using these figures as campaign results.</p>'}
+ <div class="kpis">
+ <div class="panel kpi"><span>Site visitors</span><b>—</b><small>Not yet measured; needs visit tracking.</small></div>
+ <div class="panel kpi"><span>Wrapped completed</span><b>${wrapped}</b><small>${n?pct(wrapped,n)+' of recorded profiles':'No recorded profiles yet'}</small></div>
+ <div class="panel kpi"><span>People who pledged</span><b>${pledgers}</b><small>${pledges} total pledges; ${n?pct(pledgers,n)+' of recorded profiles':'no recorded profiles yet'}</small></div>
+ <div class="panel kpi"><span>Returned to pledges</span><b>—</b><small>Needs timestamped pledge-view events and a defined follow-up period.</small></div>
+ <div class="panel kpi"><span>People who logged</span><b>${loggers}</b><small>Recorded at least one daily or weekly log.</small></div>
+ <div class="panel kpi"><span>BYO actions logged</span><b>${f0(actions)}</b><small>Total self-reported actions, not unique people.</small></div></div>
+ <div class="panel" style="margin-top:18px"><h3>How to interpret these numbers</h3><p>Recorded profiles are not the same as unique visitors. A pledge expresses intent; a logged BYO action is self-reported and does not prove a lasting habit.</p><p>For follow-up reporting, agree a period such as 30, 60 or 90 days, then record pledge views with dates and a privacy-conscious identifier. Earlier visits cannot be recovered if they were never recorded.</p><button class="btn w sm" data-open-downloads>Go to data downloads</button></div>`;
+ $('adBody').querySelector('[data-open-downloads]').onclick=()=>{adView='downloads';renderAdmin()};
+}
+function adDownloads(){
+ const E=enrich();$('adBody').innerHTML=`<div class="team-intro"><h2>Data downloads</h2><p class="sub">Choose the CSV you need. Files open in Excel or Google Sheets.</p></div>${CLOUD?'':'<p class="demo">Prototype data only: downloads contain this device’s records, not all visitors.</p>'}
+ <div class="download-list"><div class="panel download-item"><div><h3>People</h3><p>Profiles, Wrapped results and summary activity.</p></div><button class="btn sm" id="csvU">Download people CSV</button></div><div class="panel download-item"><div><h3>Pledges</h3><p>Pledge text, targets, dates and current status.</p></div><button class="btn w sm" id="csvP">Download pledges CSV</button></div><div class="panel download-item"><div><h3>Daily and weekly logs</h3><p>Self-reported BYO and single-use activity by date.</p></div><button class="btn w sm" id="csvL">Download logs CSV</button></div></div><p class="note">These files can contain personal information. Share only with authorised team members.</p>${CLOUD?'<button class="btn r sm" id="adOut">Sign out</button>':''}`;
+ wireCsv(E);
+}
+function adPeople(){
+ const E=enrich();
+ $('adBody').innerHTML=`<div class="adbar" style="margin-top:0"><input class="txt" id="adQ" placeholder="Search username" style="max-width:300px"><span class="note" style="margin:0">${E.length} accounts · tap a row for details</span></div>
+ ${CLOUD?`<form class="panel" id="rpForm" style="margin-top:16px;display:flex;gap:10px;align-items:end;flex-wrap:wrap"><div><label class="lbl" for="rpU">Reset a password</label><input class="txt" id="rpU" placeholder="Username" autocapitalize="none" style="width:12em"></div><div><label class="lbl" for="rpP">New password</label><input class="txt" id="rpP" placeholder="At least 6 characters" style="width:12em"></div><button class="btn b sm" type="submit">Reset</button><p class="note" id="rpMsg" style="flex-basis:100%;margin:0"></p></form>`:''}
+ <div class="tblwrap"><table class="tbl"><thead><tr><th>Username</th><th>Age</th><th>Joined</th><th class="num">Level</th><th class="num">Wrapped /wk</th><th>Top habit</th><th class="num">Pledges</th><th class="num">BYO this wk</th><th class="num">Single-use this wk</th><th class="num">Rate</th><th>Goals now</th><th>Last log</th></tr></thead><tbody id="adT"></tbody></table></div>`;
+ const draw=q=>{q=(q||'').toLowerCase();$('adT').innerHTML=E.filter(x=>!q||String(x.r.username).toLowerCase().includes(q)).map(x=>{const s=x.st;
+  const goals=x.ps.filter(({p,st})=>!p.archived&&!st.finished).map(({p,st})=>{const[c,ic,t]=stMeta(st.curE.s,p.kind);return`<span class="s-${c}" style="display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;margin-right:3px;border:2px solid var(--o);color:var(--o)" title="${esc(p.text)}: ${t}"><svg style="width:14px;height:14px" aria-hidden="true"><use href="#${ic}"/></svg></span>`}).join('')||'–';
+  const wd=x.X&&x.X.w.done;
+  return`<tr class="u" data-u="${esc(x.r.username)}"><td><b>${esc(x.r.username)}</b></td><td>${x.r.age??'–'}</td><td>${fmtD(new Date(x.r.created_at))}</td><td class="num">${s.lv||1}</td><td class="num">${wd?f0(x.c.weekly):'–'}</td><td>${wd?esc(x.top):'–'}</td><td class="num">${x.ps.length}</td><td class="num">${s.weekByo||0}</td><td class="num">${s.weekUse||0}</td><td class="num">${s.weekRate==null?'–':s.weekRate+'%'}</td><td>${goals}</td><td>${s.lastLog?fmtD(parseYmd(s.lastLog)):'–'}</td></tr>`}).join('')||'<tr><td colspan="12">No accounts yet</td></tr>'};
+ draw('');$('adQ').oninput=e=>draw(e.target.value);
+ const rp=$('rpForm');if(rp)rp.onsubmit=async e=>{e.preventDefault();const u=$('rpU').value.trim(),p=$('rpP').value;$('rpMsg').textContent='';if(p.length<6){$('rpMsg').textContent='New password needs at least 6 characters.';return}
+  try{await rpc('byo_admin_reset_password',{p_pass:adPass,p_username:u,p_new:p});$('rpMsg').textContent=`Done. ${u} can log in with the new password now.`;$('rpP').value=''}catch(x){$('rpMsg').textContent=/no such/.test(x.message)?'No account with that username.':x.message}};
+ $('adT').onclick=e=>{const tr=e.target.closest('tr.u');if(!tr)return;const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('det')){nx.remove();return}
+  const x=E.find(y=>String(y.r.username)===tr.dataset.u);if(!x)return;
+  const t0=today0();let strip='';for(let i=27;i>=0;i--){const d=addDays(t0,-i),e2=x.X&&x.X.logs[ymd(d)],tn=tone(e2);strip+=`<span title="${fmtD(d)}" style="display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:2px;background:${tn?{good:'#45d34f',warn:'#ffcf2e',bad:'#ff5242',zero:'#bfe9c3'}[tn]:'#fff'};border:2px solid #0b1030"></span>`}
+  tr.insertAdjacentHTML('afterend',`<tr class="det"><td colspan="12"><b>Last 28 days</b><div style="margin:6px 0 12px">${strip}</div><b>Pledges</b>${x.ps.length?`<ul style="margin:6px 0 0;padding-left:18px">${x.ps.map(({p,st})=>`<li style="margin:4px 0">"${esc(p.text)}" · ${esc(goalTextX(p,x.X))} · ${lenText(p)} · ${p.archived?'Done':st.finished?'Complete':pillHTML(st.curE.s,p.kind)} ${st.completed.length?`· met ${st.metCount}/${st.completed.length} past ${p.per}s`:''}</li>`).join('')}</ul>`:'<p style="margin:4px 0">None yet</p>'}</td></tr>`)};
+}
+function goalTextX(p,X){const s0=S;S=X;const t=goalText(p);S=s0;return t}
+function adWall(){
+ const E=enrich(),hid=hiddenSet(),all=[];E.forEach(x=>x.ps.forEach(({p,st})=>all.push({p,st,who:x.r.username})));
+ all.sort((a,b)=>(b.p.created||0)-(a.p.created||0));
+ $('adBody').innerHTML=`<div class="adbar" style="margin-top:0"><button class="btn sm" id="wallFs">Full screen for the booth</button><span class="note" style="margin:0">${all.length} pledges · Hide only hides it on this device</span></div>
+ <p class="note">${all.length?'Showing recorded pledges.':'Sample pledges for demonstration only — not included in your data or downloads.'}</p><div class="wall boardband" id="wall" style="margin-top:16px">${all.length?all.map(({p,st,who})=>{const key=who+'|'+p.id,h=hid.has(key);return`<article class="pn${p.shape==='leaf'?' leaf':''}" style="--nc:${esc(p.color)}${h?';opacity:.25':''}"><p>${esc(p.text)}</p><span class="by">by ${esc(who)}</span><div class="ft">${p.archived||st.finished?'':pillHTML(st.curE.s,p.kind)}<span class="tools"><button type="button" data-hide="${esc(key)}">${h?'Show':'Hide'}</button></span></div></article>`}).join(''):`<article class="pn" style="--nc:var(--sand)"><p>I’ll bring my own bottle to school every day!</p><span class="by">Sample visitor · demo</span></article><article class="pn leaf" style="--nc:var(--lilac)"><p>I’ll use my reusable cup for bubble tea twice a week.</p><span class="by">Sample visitor · demo</span></article><article class="pn" style="--nc:var(--terra)"><p>I’ll pack my tumbler before heading out.</p><span class="by">Sample visitor · demo</span></article><article class="pn" style="--nc:var(--sand)"><p>I’ll refill my bottle instead of buying bottled water.</p><span class="by">Sample visitor · demo</span></article>`}</div>`;
+ $('wallFs').onclick=()=>{const w=$('wall');(w.requestFullscreen||w.webkitRequestFullscreen||(()=>{})).call(w)};
+ $('wall').onclick=e=>{const b=e.target.closest('[data-hide]');if(!b)return;const s=hiddenSet(),k=b.dataset.hide;s.has(k)?s.delete(k):s.add(k);ls.set('byo.hidden',JSON.stringify([...s]));adWall()};
+}
+function csv(rows){return rows.map(r=>r.map(v=>{v=v==null?'':String(v);const inj=/^[=+\-@]/.test(v);return/[",\n]/.test(v)||inj?'"'+(inj?"'":'')+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')}
+function dl(fname,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function wireCsv(E){
+ const stamp=ymd(new Date());
+ $('csvU').onclick=()=>dl(`byo-people-${stamp}.csv`,csv([['username','age','joined','level','xp','wrapped_done','wrapped_weekly_items','top_habit','pledges','week_byo','week_single_use','week_rate','goals_on_track','goals_active','all_time_byo','all_time_single_use','day_streak','last_log','friends']].concat(E.map(x=>{const wd=x.X&&x.X.w.done;return[x.r.username,x.r.age,x.r.created_at,x.st.lv,x.st.xp,!!wd,wd?x.c.weekly:'',wd?x.top:'',x.ps.length,x.st.weekByo,x.st.weekUse,x.st.weekRate,x.st.goalsOn,x.st.goalsActive,x.allR.B,x.allR.U,x.st.streak,x.st.lastLog,x.X?x.X.friends.length:0]}))));
+ $('csvP').onclick=()=>dl(`byo-pledges-${stamp}.csv`,csv([['username','pledge','goal_type','item','target','period','length','created','status_now','periods_met','periods_done']].concat(E.flatMap(x=>x.ps.map(({p,st})=>[x.r.username,p.text,p.kind==='byo'?'bring own at least':'use at most',p.item,p.target,p.per,p.len,p.created?new Date(p.created).toISOString():'',p.archived?'done':st.finished?'complete':stMeta(st.curE.s,p.kind)[2],st.metCount,st.completed.length])))));
+ $('csvL').onclick=()=>{const out=[['username','date','type','item','brought_own','single_use']];E.forEach(x=>{if(!x.X)return;[['day',x.X.logs],['week',x.X.wlogs]].forEach(([t,src])=>Object.keys(src).sort().forEach(k=>{const e=src[k],ks=new Set([...Object.keys(e.b||{}),...Object.keys(e.u||{})]);if(!ks.size)out.push([x.r.username,k,t,'(nothing used)',0,0]);ks.forEach(it=>out.push([x.r.username,k,t,it,(e.b||{})[it]||0,(e.u||{})[it]||0]))}))});dl(`byo-logs-${stamp}.csv`,csv(out))};
+ const o=$('adOut');if(o)o.onclick=()=>{adPass=null;adRows=null;try{sessionStorage.removeItem('byo.adpass')}catch(x){}renderAdmin()};
+}
+
+/* ---------- boot ---------- */
+$('heroHusky').innerHTML=husky('cheer','cup');
+$('nqHusky').innerHTML=husky('happy','none');
+fillW();setBars();renderStory(false);updAuto();paintAcct();paintHud(false);show();quiet=false;
+if(CLOUD&&TOKEN&&S.user){rpc('byo_me',{p_token:TOKEN}).then(j=>{const d=j&&j.data;if(sane(d)&&(d.savedAt||0)>(S.savedAt||0)){S=fixup(d);S.user=j.username;S.age=j.age;persist();fillW();renderStory(false);paintHud(false);paintAcct();show()}else queueSync()}).catch(e=>{if(/session expired/i.test(e.message))expire()})}
+}
+</script>
+<style>
+/* Layout refinements for phones and tablets; existing palette and typefaces remain unchanged. */
+html{scroll-padding-top:145px}input,select,textarea{max-width:100%}
+.tblwrap,.scroll{max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tbl{min-width:900px}.download-item>div{flex:1 1 210px}
+@media(max-width:820px){.stagehero{height:clamp(230px,62vw,320px)}.stage{width:100%}.ad-grid{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;padding:18px}.phead .wrap{align-items:flex-start}}
+@media(max-width:560px){html{scroll-padding-top:130px}.top .r1{gap:8px;padding-inline:12px}.hud .r2{gap:8px;padding-inline:12px}.xp{min-width:0}.nq{max-width:47%}.tabs{gap:0;padding-inline:2px}.tabs a{min-width:0;padding:6px 1px;font-size:11px;min-height:48px}.tabs a svg{width:22px;height:22px}.btn{white-space:normal;text-align:center;line-height:1.2}.hero h1{font-size:clamp(34px,10vw,52px)}.phone{max-width:calc(100% - 8px)}.ctrls{flex-wrap:wrap;justify-content:center;gap:6px}.ctrls .btn{min-height:44px}.panel{padding:16px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi b{font-size:clamp(24px,7vw,34px)}.hb div{grid-template-columns:minmax(0,7em) minmax(30px,1fr) 2.5em;gap:5px}.tblwrap{max-height:65vh}#adSeg{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}#adSeg button{min-height:48px;padding:8px}.download-item .btn{width:100%}.ed-note{max-width:min(100%,330px)}input,select,textarea{font-size:16px}.phead .ph{align-items:center}.phead .ph svg.husky{width:58px}}
+@media(max-width:360px){.tabs a{font-size:10px}.kpis{grid-template-columns:minmax(0,1fr)}.nq{max-width:42%}.nq svg.husky{display:none}.wall{grid-template-columns:minmax(0,1fr)}}
+</style>
+</body>
+</html>
