@@ -244,6 +244,81 @@ svg{fill:currentColor}a{color:inherit}
 .nextstep{margin-top:18px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--o);background:var(--sand);color:#2a1f00;text-decoration:none;box-shadow:3px 3px 0 var(--o)}
 .nextstep b{display:block;font:800 16px var(--disp)}.nextstep small{font-size:13.5px}
 .nextstep svg{width:24px;height:24px;flex:none}
+/* Wrapped visuals */
+.scard>*:not(.fx):not(.tap){position:relative;z-index:1}
+.fx{position:absolute!important;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.fx svg{position:absolute;color:var(--cink);opacity:.16}
+.fx .blob{position:absolute;border-radius:50%;background:var(--cac);opacity:.2}
+.introhk{flex:1;display:grid;place-items:center;min-height:56cqw}
+.rays{position:absolute;left:50%;top:50%;width:130cqw;aspect-ratio:1;margin:-65cqw 0 0 -65cqw;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--cac) 45%,transparent) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.introhk svg.husky{position:relative;width:50cqw;height:auto}
+.pile{flex:1;min-height:50cqw}
+.pile>svg{position:absolute;width:10.5cqw;height:10.5cqw;color:var(--cink)}
+.pilehk{position:absolute;right:-2cqw;bottom:31cqw;width:23cqw}.pilehk svg{width:100%;height:auto}
+.spot{height:40cqw;display:grid;place-items:center}
+.burst{position:absolute;width:40cqw;aspect-ratio:1;background:var(--cac);clip-path:polygon(50.0% 0.0%,57.4% 12.7%,69.1% 3.8%,71.1% 18.4%,85.4% 14.6%,81.6% 28.9%,96.2% 30.9%,87.3% 42.6%,100.0% 50.0%,87.3% 57.4%,96.2% 69.1%,81.6% 71.1%,85.4% 85.4%,71.1% 81.6%,69.1% 96.2%,57.4% 87.3%,50.0% 100.0%,42.6% 87.3%,30.9% 96.2%,28.9% 81.6%,14.6% 85.4%,18.4% 71.1%,3.8% 69.1%,12.7% 57.4%,0.0% 50.0%,12.7% 42.6%,3.8% 30.9%,18.4% 28.9%,14.6% 14.6%,28.9% 18.4%,30.9% 3.8%,42.6% 12.7%)}
+.hic2{position:relative;width:21cqw;height:21cqw;color:#1f0c06}
+.medal{position:absolute;left:8cqw;top:0;width:13cqw;aspect-ratio:1;border-radius:50%;background:var(--cink);color:var(--cbg);display:grid;place-items:center;font:900 5.2cqw var(--disp);transform:rotate(-12deg);z-index:2}
+.rank.icr li{grid-template-columns:6cqw 7cqw minmax(0,1fr) auto;align-items:center}.rank .ri{width:6.4cqw;height:6.4cqw}
+.durs,.bobas{display:flex;flex-wrap:wrap;gap:1.6cqw;align-content:flex-start}
+.durs{flex:1;align-content:center}.durs svg{width:15.4cqw;height:17cqw}
+.durhk{margin-top:auto;align-self:flex-end;width:28cqw}.durhk svg{width:100%;height:auto}
+.bobas svg{width:8cqw;height:11cqw;color:var(--cink)}
+.chips{display:flex;flex-wrap:wrap;gap:1.8cqw;margin-top:auto}.chips span{padding:1.2cqw 2.8cqw;border-radius:99px;background:color-mix(in srgb,var(--cink) 12%,transparent);font-size:max(12px,3.6cqw);font-weight:700}
+.coin{position:absolute;top:0;width:9cqw;aspect-ratio:1;border-radius:50%;background:#f3c969;border:.8cqw solid #c79a2a;display:grid;place-items:center;font:900 3cqw var(--disp);color:#7a5a10;opacity:0}
+.cloud{position:absolute;height:6cqw;border-radius:99px;background:var(--cink);opacity:.13}
+.trip{margin-top:auto;display:grid;gap:1.4cqw}
+.trip svg{width:100%;height:auto;overflow:visible}
+.trip text{font:800 11px var(--disp);fill:var(--cink)}
+.tripx{font:900 14cqw/.9 var(--disp);font-stretch:112%}.tripx small{display:block;margin-top:1.5cqw;font-size:max(13px,4.2cqw);font-weight:700;letter-spacing:0;line-height:1.3}
+.pcard{height:56cqw;border-radius:6cqw;background:color-mix(in srgb,var(--cac) 55%,transparent);border:.8cqw solid var(--cink);overflow:hidden;display:grid;place-items:end center}
+.pcard .rays{background:repeating-conic-gradient(color-mix(in srgb,#fff 55%,transparent) 0 9deg,transparent 9deg 22deg)}
+.pcard svg.husky{position:relative;width:44cqw;height:auto;margin-bottom:-1cqw}
+.ptag{position:absolute;right:4cqw;top:4cqw;width:15cqw;aspect-ratio:1;border-radius:50%;background:var(--cink);display:grid;place-items:center;transform:rotate(10deg)}.ptag svg{width:9cqw;height:9cqw;color:var(--cbg)}
+.swap{font-size:max(13px,4cqw);padding:2cqw 3cqw;border-radius:3cqw;background:color-mix(in srgb,var(--cink) 12%,transparent);align-self:flex-start}
+.sumhead{display:grid;grid-template-columns:24cqw minmax(0,1fr);gap:4cqw;align-items:center}.sumhead svg.husky{width:24cqw;height:auto}
+.who2{display:inline-block;margin-top:1.5cqw;padding:1cqw 2.6cqw;border-radius:2cqw;background:var(--cac);color:var(--cbg);font:800 max(12px,3.8cqw) var(--disp);transform:rotate(-2deg)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding-top:3cqw;border-top:1px solid color-mix(in srgb,var(--cink) 30%,transparent)}
+.ch{font-size:max(12px,3.5cqw);font-weight:700;opacity:.8;margin:0 0 2cqw}
+.tl5{list-style:none;padding:0;margin:0;display:grid;gap:1.6cqw}.tl5 li{display:grid;grid-template-columns:5cqw minmax(0,1fr);font-size:max(13px,4.1cqw);font-weight:700}.tl5 li span{opacity:.7}
+.stl{display:grid;gap:2.2cqw}.stl b{display:block;font:900 6.4cqw/1 var(--disp);color:var(--cac)}.stl span{font-size:max(12px,3.4cqw);opacity:.85}
+.acts.row{flex-direction:row}.acts.row button{flex:1}
+@media (prefers-reduced-motion:no-preference){
+ .rays,.burst{animation:wspin 30s linear infinite}
+ .introhk svg.husky{animation:bob 2.6s ease-in-out infinite}
+ .enter .introhk svg.husky{animation:pop .6s .2s cubic-bezier(.3,1.5,.5,1) both,bob 2.6s 1s ease-in-out infinite}
+ .enter .pile>svg{animation:drop .6s cubic-bezier(.3,1.25,.5,1) both;animation-delay:var(--dl)}
+ .enter .pilehk{animation:pop .5s 1.5s cubic-bezier(.3,1.6,.5,1) both}
+ .enter .hic2,.enter .medal{animation:pop .5s .25s cubic-bezier(.3,1.6,.5,1) both}
+ .enter .durs svg,.enter .bobas svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--dl)}
+ .enter .coin{animation:coin 2.2s ease-in both;animation-delay:var(--dl)}
+ .fx svg.fl{animation:float 5s ease-in-out infinite alternate}
+ .cloud{animation:drift 16s linear infinite}
+ .enter .pcard svg.husky{animation:rise .6s .15s cubic-bezier(.2,1.3,.4,1) both}
+ .enter .ptag{animation:pop .5s .5s cubic-bezier(.3,1.6,.5,1) both}
+ .enter .durhk{animation:pop .5s .9s cubic-bezier(.3,1.6,.5,1) both}
+ .enter .tripx{animation:pop .5s .5s cubic-bezier(.3,1.6,.5,1) both}
+}
+@keyframes wspin{to{transform:rotate(1turn)}}
+@keyframes drop{from{transform:translateY(-150cqw)}}
+@keyframes coin{0%{opacity:0;transform:translateY(-20cqw) rotate(0)}12%{opacity:.85}100%{opacity:0;transform:translateY(185cqw) rotate(300deg)}}
+@keyframes float{to{transform:translateY(-4cqw) rotate(10deg)}}
+@keyframes drift{from{transform:translateX(-70cqw)}to{transform:translateX(140cqw)}}
+@keyframes rise{from{transform:translateY(40cqw)}}
+
+.nextstep{margin-top:18px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--o);background:var(--sand);color:#2a1f00;text-decoration:none;box-shadow:3px 3px 0 var(--o)}
+.nextstep b{display:block;font:800 16px var(--disp)}.nextstep small{font-size:13.5px}
+.nextstep svg{width:24px;height:24px;flex:none}
+/* Keep long results and large inputs readable on narrow screens. */
+.scard{bottom:9cqw;padding-bottom:3cqw;overflow:auto;scrollbar-width:thin}
+.scard>*:not(.fx){flex-shrink:0}
+.scard .tap{position:static;align-self:flex-end;margin-top:auto}
+.scard .spot{height:34cqw}
+.scard .pcard{height:45cqw}
+.scard .durs svg{width:12cqw;height:13cqw}
+.scard .durhk{width:21cqw}
+.scard .rank li span{overflow-wrap:anywhere}
+.scard .acts.row button{min-width:0}
 .how{border-top:2px solid var(--line)}
 .how .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}
 .how .col{box-shadow:none;border-color:var(--line);padding:16px}
@@ -957,21 +1032,36 @@ $('rate').addEventListener('input',e=>{S.w.rate=+e.target.value;$('rateOut').tex
 $('wNick').addEventListener('input',e=>{S.nick=e.target.value.trim().slice(0,20);wChanged()});
 $('addForm').addEventListener('submit',e=>{e.preventDefault();const nm=$('addName').value.trim();if(!nm){$('addName').focus();return}
  const id='c'+Date.now().toString(36);S.w.custom.push({id,name:nm});S.w.c[id]=clamp(parseInt($('addN').value,10)||1,0,99);S.w.a[id]={save:0.2,g:10,co2:30};$('addName').value='';$('addN').value='';renderRows();renderAsm();wChanged()});
-const big=(v,u='')=>`<h2 class="big${v.length>5?' long':''}">${v}${u?`<small>${u}</small>`:''}</h2>`;
+const FMT={f0,f1,money};
+const bigN=(v,f,u='')=>{const s=FMT[f](v);return`<h2 class="big${s.length>5?' long':''}"><span class="cu" data-v="${v}" data-f="${f}">${s}</span>${u?`<small>${u}</small>`:''}</h2>`};
 const nmP=()=>name()?esc(name())+', ':'';
-function confetti(d){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const pool=[];d.ranked.forEach(x=>{for(let i=0;i<Math.max(1,Math.round(x.w));i++)pool.push(x.id)});let out='';
- for(let i=0;i<24;i++){const id=pool[Math.floor(rnd()*pool.length)],sz=7+rnd()*9;out+=icon(id,'',`left:${(rnd()*88).toFixed(1)}%;top:${(rnd()*80).toFixed(1)}%;width:${sz.toFixed(1)}cqw;height:${sz.toFixed(1)}cqw;transform:rotate(${Math.round(rnd()*70-35)}deg);opacity:${(.55+rnd()*.45).toFixed(2)}`)}return out}
+const YR=new Date().getFullYear();
+function seeded(n){let s=n;return()=>(s=s*16807%2147483647)/2147483647}
+function poolOf(d){const p=[];d.ranked.forEach(x=>{for(let i=0;i<Math.max(1,Math.round(x.w));i++)p.push(x.id)});return p.length?p:['any']}
+function confetti(d){const rnd=seeded(11),pool=poolOf(d);let out='';
+ for(let i=0;i<14;i++){const id=pool[Math.floor(rnd()*pool.length)],sz=7+rnd()*8;out+=icon(id,'fl',`left:${(rnd()*90).toFixed(1)}%;top:${(rnd()*92).toFixed(1)}%;width:${sz.toFixed(1)}cqw;height:${sz.toFixed(1)}cqw;transform:rotate(${Math.round(rnd()*70-35)}deg);animation-delay:${(-rnd()*5).toFixed(1)}s`)}return out}
+function pile(d){const rnd=seeded(7),pool=poolOf(d);let out='',k=0;[8,7,6,5,3].forEach((n,r)=>{for(let j=0;j<n;j++){const id=pool[Math.floor(rnd()*pool.length)],x=50+(j-(n-1)/2)*11+(rnd()*3-1.5),y=r*8.6+rnd()*1.2;out+=icon(id,'',`left:calc(${x.toFixed(1)}% - 5.25cqw);bottom:${y.toFixed(1)}cqw;transform:rotate(${Math.round(rnd()*50-25)}deg);--dl:${k*40}ms`);k++}});return out}
+const DUR=(()=>{let p='';const n=14;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,r=i%2?15:19.5;p+=(i?'L':'M')+(20+r*Math.cos(a)).toFixed(1)+' '+(24+r*.96*Math.sin(a)).toFixed(1)}
+ return`<svg viewBox="0 0 40 44" aria-hidden="true"><path d="${p}Z" fill="#6f9440" stroke="#2a1f00" stroke-width="2" stroke-linejoin="round"/><ellipse cx="20" cy="24" rx="13" ry="13.5" fill="#a9c957" stroke="#2a1f00" stroke-width="2"/><path d="M15 17q4 4 0 9M24 18q-3 4 1 9" stroke="#6f9440" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 6q1-4 5-5" stroke="#5a3b12" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`})();
+const BOBA=`<svg viewBox="0 0 32 44" aria-hidden="true"><path d="M20 1l-4 12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 14h22l-3 27a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z" fill="#f6e3c3" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 11q12-8 24 0v4H4z" fill="#fffaf1" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><g fill="currentColor"><circle cx="12" cy="37" r="2.2"/><circle cx="17" cy="38" r="2.2"/><circle cx="21.5" cy="36" r="2.2"/><circle cx="14" cy="32.5" r="2.2"/><circle cx="19.5" cy="32" r="2.2"/></g></svg>`;
+function reps(n,cap){const per=n<=cap?1:Math.ceil(n/cap);return{per,k:Math.round(n/per)}}
+const stag=(html,k)=>Array.from({length:k},(_,i)=>html.replace('<svg ',`<svg style="--dl:${i*55}ms" `)).join('');
+const ROUTE='M16 118 C70 38 120 150 170 80 S250 52 284 36';
+const holdOf=id=>id==='box'||id==='cutlery'?'box':id==='bag'?'both':'cup';
 const CARDS=[
- {bg:'#1f3a2a',ink:'#f5eee4',html:d=>`<p class="k">${nmP()}${name()?'your':'Your'} year in single-use</p>${big(f0(d.yearly))}<p class="lead">single-use items at your current pace. That's ${f0(d.weekly)} a week, every week of the year.</p><div class="confetti">${confetti(d)}</div><span class="tap">Tap to continue</span>`},
- {bg:'#e4694f',ink:'#1f0c06',html:d=>{const t=d.ranked[0],pct=t.yr/d.yearly*100;return`<p class="k">Your top single-use habit</p><div class="hero2">${icon(t.id,'hic')}<div><h2 class="mid">${esc(t.name)}</h2><p class="lead">${f0(t.yr)} a year, ${f0(pct)}% of your total</p></div></div><ol class="rank">${d.ranked.slice(1,5).map((x,i)=>`<li><span class="n">${i+2}</span><span>${esc(x.name)}</span><b>${f0(x.yr)}</b></li>`).join('')}</ol>`}},
- {bg:'#f3c969',ink:'#2a1f00',html:d=>{const per=[1,2,5,10,20,50,100,200,500].find(p=>d.avoided/p<=80)||1000;const marks=d.ranked.map(x=>icon(x.id).repeat(Math.round(x.av/per))).join('');
-  return`<p class="k">Bring your own ${S.w.rate}% of the time and</p>${big(f1(d.kg),'kg')}<p class="lead">of waste stays out of the bin each year. About ${f1(d.kg/1.5)} durians' worth.</p><div class="grid">${marks}</div><p class="key">Each icon is ${per} item${per>1?'s':''} you didn't throw away</p>`}},
- {bg:'#b9a7e6',ink:'#1d1433',html:d=>{const rows=d.ranked.slice().sort((a,b)=>b.cash-a.cash).slice(0,7),max=Math.max(...rows.map(x=>x.cash),0);
-  return`<p class="k">Money back in your pocket</p>${big(money(d.savings))}<p class="lead">saved over a year. That's ${money(d.savings/52)} a week just for bringing your own.</p><div class="bars2">${rows.map(x=>`<div class="br"><span>${esc(x.short)}</span><span class="bt"><i style="width:${max?(x.cash/max*100).toFixed(1):0}%"></i></span><b>${money(x.cash)}</b></div>`).join('')}</div>`}},
- {bg:'#4c58a6',ink:'#ffffff',html:d=>{const trips=d.km/50,unit=Math.max(1,Math.ceil(trips/20)),n=trips/unit;let segs='';for(let i=0;i<Math.ceil(n-.1);i++)segs+=`<span class="sg"><i style="width:${(Math.min(1,n-i)*100).toFixed(0)}%"></i></span>`;
-  return`<p class="k">Carbon you skip</p>${big(f1(d.co2),'kg CO₂e')}<p class="lead">avoided each year. Like not driving ${f0(d.km)} km in a petrol car, or ${f1(trips)} trips across Singapore.</p><div class="road">${segs}</div><p class="key">Each bar is ${unit>1?unit+' trips':'one trip'} from Tuas to Changi, about 50 km</p>`}},
- {bg:'#ff8a2a',ink:'#2a1203',html:d=>{const A=arch(d.ranked[0]);
-  return`<p class="k">${name()?esc(name())+', your':'Your'} BYO personality</p><h2 class="mid">${A.name}</h2><p class="lead">${A.line}</p><div class="sum"><div><b>${money(d.savings)}</b><span>saved a year</span></div><div><b>${f1(d.kg)} kg</b><span>less waste</span></div><div><b>${f1(d.co2)} kg</b><span>CO₂e avoided</span></div></div><div class="endrow">${husky('cheer','cup')}<div class="acts"><button type="button" data-act="pledge">Make my pledge</button><button type="button" data-act="replay">Replay</button></div></div>`}}
+ {bg:'#13211a',ink:'#f5eee4',ac:'#f3c969',html:d=>`<div class="fx">${confetti(d)}</div><p class="k">BYO Wrapped ${YR}</p><h2 class="mid">${name()?`Hey ${esc(name())},`:'Hey there,'}<br>your year in single-use is ready</h2><div class="introhk"><div class="rays"></div>${husky('cheer','cup')}</div><p class="lead">Let's see what one normal week adds up to.</p><span class="tap">Tap to start</span>`},
+ {bg:'#1f3a2a',ink:'#f5eee4',ac:'#f3c969',html:d=>`<p class="k">${nmP()}${name()?'your':'Your'} year in single-use</p>${bigN(d.yearly,'f0')}<p class="lead">single-use items at your current pace. That's ${f0(d.weekly)} a week, every week of the year.</p><div class="pile">${pile(d)}<div class="pilehk">${husky('worried','none')}</div></div>`},
+ {bg:'#e4694f',ink:'#1f0c06',ac:'#f3c969',html:d=>{const t=d.ranked[0],pct=t.yr/d.yearly*100;return`<p class="k">Your #1 single-use habit</p><div class="spot"><div class="burst"></div><span class="medal">#1</span>${icon(t.id,'hic2')}</div><h2 class="mid">${esc(t.name)}</h2><p class="lead">${f0(t.yr)} a year, ${f0(pct)}% of your estimated annual total.</p><ol class="rank icr">${d.ranked.slice(1,4).map((x,i)=>`<li><span class="n">${i+2}</span>${icon(x.id,'ri')}<span>${esc(x.name)}</span><b>${f0(x.yr)}</b></li>`).join('')}</ol>`}},
+ {bg:'#f3c969',ink:'#2a1f00',ac:'#ffffff',html:d=>{const n=d.kg/1.5,r=reps(n,24);
+  return`<div class="fx"><span class="blob" style="width:70cqw;height:70cqw;right:-25cqw;top:-20cqw"></span><span class="blob" style="width:44cqw;height:44cqw;left:-18cqw;bottom:-10cqw"></span></div><p class="k">Bring your own ${S.w.rate}% of the time and</p>${bigN(d.kg,'f1','kg')}<p class="lead">of waste stays out of the bin each year. That's about ${f1(n)} durians' worth.</p><div class="durs">${stag(DUR,r.k)}</div><p class="key">${r.per>1?`Each durian here is ${r.per} durians, about ${f1(r.per*1.5)} kg`:'Each durian weighs about 1.5 kg'}</p><div class="durhk">${husky('cheer','none')}</div>`}},
+ {bg:'#b9a7e6',ink:'#1d1433',ac:'#f3c969',html:d=>{const n=d.savings/4,r=reps(n,32),top=d.ranked.slice().sort((a,b)=>b.cash-a.cash).filter(x=>x.cash>0).slice(0,3),rnd=seeded(5);let coins='';for(let i=0;i<9;i++)coins+=`<span class="coin" style="left:${(rnd()*86).toFixed(1)}%;--dl:${(i*180+rnd()*200)|0}ms">S$</span>`;
+  return`<div class="fx">${coins}</div><p class="k">Money back in your pocket</p>${bigN(d.savings,'money')}<p class="lead">saved over a year, just for bringing your own. That's about ${f0(n)} cups of bubble tea.</p><div class="bobas">${stag(BOBA,r.k)}</div><p class="key">${r.per>1?`Each cup here is ${r.per} bubble teas`:'Each cup is one bubble tea'}, at about S$4 each</p><div class="chips">${top.map(x=>`<span>${esc(x.short)} ${money(x.cash)}</span>`).join('')}</div>`}},
+ {bg:'#4c58a6',ink:'#ffffff',ac:'#9fe0c9',html:d=>{const trips=d.km/50;
+  return`<div class="fx"><span class="cloud" style="width:30cqw;top:22cqw;left:0"></span><span class="cloud" style="width:20cqw;top:44cqw;left:40%;animation-delay:-6s"></span><span class="cloud" style="width:26cqw;top:70cqw;left:10%;animation-delay:-11s"></span></div><p class="k">Carbon you skip</p>${bigN(d.co2,'f1','kg CO₂e')}<p class="lead">avoided each year. Like not driving ${f0(d.km)} km in a petrol car.</p><div class="trip"><svg viewBox="0 0 300 150" aria-hidden="true"><path d="${ROUTE}" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="16" stroke-linecap="round"/><path d="${ROUTE}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 7"/><circle cx="16" cy="118" r="7" fill="#9fe0c9" stroke="#14183a" stroke-width="2"/><circle cx="284" cy="36" r="7" fill="#f3c969" stroke="#14183a" stroke-width="2"/><text x="2" y="144">Tuas</text><text x="250" y="18">Changi</text><g ${RM?'transform="translate(170 80)"':''}><rect x="-13" y="-8" width="26" height="11" rx="4" fill="#9fe0c9" stroke="#14183a" stroke-width="2"/><path d="M-8 -8l3-6h9l3 6" fill="#dfe6ff" stroke="#14183a" stroke-width="2"/><circle cx="-7" cy="4" r="3.6" fill="#14183a"/><circle cx="7" cy="4" r="3.6" fill="#14183a"/>${RM?'':`<animateMotion dur="3.4s" repeatCount="indefinite" rotate="auto" path="${ROUTE}"/>`}</g></svg><p class="tripx">× ${f1(trips)}<small>trips from Tuas to Changi, about 50 km each</small></p></div>`}},
+ {bg:'#ff8a2a',ink:'#2a1203',ac:'#fff2d6',html:d=>{const t=d.ranked[0],A=arch(t);
+  return`<p class="k">${name()?esc(name())+', your':'Your'} BYO personality</p><div class="pcard"><div class="rays"></div>${husky('cheer',holdOf(t.id))}<span class="ptag">${icon(t.id)}</span></div><h2 class="mid">${A.name}</h2><p class="lead">${A.line}</p><p class="swap">Your swap: <b>${A.swap}</b></p>`}},
+ {bg:'#13211a',ink:'#f5eee4',ac:'#f3c969',html:d=>{const A=arch(d.ranked[0]);
+  return`<div class="sumhead">${husky('happy','both')}<div><p class="k">BYO Wrapped ${YR}</p><h2 class="mid">${name()?esc(name()):'Your year'}</h2><span class="who2">${A.name}</span></div></div><div class="cols"><div><p class="ch">Top single-use</p><ol class="tl5">${d.ranked.slice(0,5).map((x,i)=>`<li><span>${i+1}</span>${esc(x.short)}</li>`).join('')}</ol></div><div><p class="ch">Going BYO ${S.w.rate}% saves</p><div class="stl"><div><b>${money(d.savings)}</b><span>a year</span></div><div><b>${f1(d.kg)} kg</b><span>of waste</span></div><div><b>${f1(d.co2)} kg</b><span>CO₂e</span></div></div></div></div><p class="key">Screenshot this to share your Wrapped</p><div class="acts row"><button type="button" data-act="pledge">Make my pledge</button><button type="button" data-act="replay">Replay</button></div>`}}
 ];
 const N=CARDS.length;let cur=0,playing=false;
 const phone=$('phone'),scard=$('scard'),barsEl=$('bars');barsEl.innerHTML='<span><i></i></span>'.repeat(N);
@@ -986,10 +1076,13 @@ function renderPersonality(d){
  }
  types.innerHTML=Object.entries(ARCH).map(([id,a])=>`<p style="margin:0 0 12px"><b>${esc(a.name)}</b> · ${esc(itemById(id).name)}<br>${a.line}</p>`).join('')+'<p><b>The Habit Hacker</b> · A custom item you added<br>Find a reusable swap that works for your routine.</p>';
 }
+function countUp(){scard.querySelectorAll('.cu').forEach(el=>{const v=+el.dataset.v,F=FMT[el.dataset.f],t0=performance.now(),D=1100;el.textContent=F(0);const tick=t=>{if(!el.isConnected)return;const p=Math.min(1,(t-t0)/D);el.textContent=F(p<1?v*(1-Math.pow(1-p,3)):v);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}
 function renderStory(enter){
- const d=calc(),c=CARDS[cur];renderPersonality(d);phone.style.setProperty('--cbg',c.bg);phone.style.setProperty('--cink',c.ink);
+ const d=calc(),c=CARDS[cur];renderPersonality(d);phone.style.setProperty('--cbg',c.bg);phone.style.setProperty('--cink',c.ink);phone.style.setProperty('--cac',c.ac);
  scard.innerHTML=d.weekly>0?c.html(d):`<p class="k">Nothing to wrap yet</p><h2 class="mid">Key in your weekly single-use items to see your Wrapped.</h2><p class="lead">Use the plus and minus buttons to key in a normal week.</p>`;
  scard.classList.remove('enter');if(enter&&!RM){void scard.offsetWidth;scard.classList.add('enter')}
+ scard.scrollTop=0;
+ if(enter&&!RM&&d.weekly>0)countUp();
  $('count').textContent=`${cur+1} of ${N}`;phone.setAttribute('aria-label',`Card ${cur+1} of ${N}. Tap the right side for next, left side for back.`);
  $('f1').textContent=f0(d.yearly);$('f2').textContent=money(d.savings);$('f3').textContent=f1(d.co2);
  if(cur===N-1)markWrapped();
